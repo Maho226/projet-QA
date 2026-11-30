@@ -1,0 +1,17 @@
+# Environnement figé — Python 3.14 (poste Windows du testeur et GitHub Actions)
+# Application de démonstration SIGH-Démo
+fastapi==0.165.0
+starlette==1.10.0
+pydantic==2.14.4
+uvicorn==0.55.0
+jinja2==3.1.6
+python-multipart==0.0.34
+# Tests, qualité, automatisation
+httpx==0.29.0
+pytest==9.2.0
+pytest-cov==7.1.0
+playwright==1.65.2
+pytest-playwright==0.10.0
+ruff==0.17.6
+# Tests de charge
+locust==2.47.0

@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["06_Tests_Automatises"]
+markers = [
+    "ui: tests d'interface pilotés par Playwright",
+    "perf: tests de performance (lancement manuel)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
