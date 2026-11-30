@@ -1,4 +1,4 @@
 ID;Résultat;Commentaire
-CT-NF-07;Non exécuté;
-CT-NF-10;Non exécuté;
-CT-NF-12;Non exécuté;
+CT-NF-07;Réussi;Serveur arrêté sans exposer de données, service rétabli, patient conservé, session toujours valide
+CT-NF-10;Réussi;Connexion TLS (certificat de test auto-signé), cookie avec HttpOnly, Secure et SameSite=Lax
+CT-NF-12;Réussi;Ruff, tests d'API avec couverture et tests d'interface sur 3 moteurs exécutés pour chaque commit
