@@ -8,7 +8,7 @@ Mission de test complète (ISTQB, ISO/IEC/IEEE 29119, ISO/IEC 25010, loi sénég
 |---|---|
 | `01_Analyse_Exigences` | Exigences, fonctionnalités critiques, risques, priorités, hypothèses, critères d'acceptation |
 | `02_Plan_Test` | Plan de test |
-| `03_Cas_Test` | Catalogue des cas de test |
+| `03_Cas_Test` | Catalogue des cas de test (Markdown et Excel), techniques de conception, matrice de traçabilité |
 | `04_Jeux_Donnees` | Jeux de données fictifs |
 | `05_Execution_Preuves` | Dossier d'exécution et preuves |
 | `06_Tests_Automatises` | Scripts automatisés |
