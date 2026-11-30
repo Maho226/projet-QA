@@ -26,7 +26,7 @@ catalogue = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(catalogue)
 
 ORDRE = {"Échoué": 3, "Bloqué": 2, "Réussi": 1}
-DOSSIERS_PREUVES = ["captures", "preuves_manuelles", "performance", "rapports"]
+DOSSIERS_PREUVES = ["resultats", "rapports", "captures", "preuves_manuelles", "performance"]
 
 
 def lire_csv(chemin: Path) -> list[dict]:
@@ -34,11 +34,15 @@ def lire_csv(chemin: Path) -> list[dict]:
         return list(csv.DictReader(f, delimiter=";"))
 
 
+FICHIERS_RESULTATS: dict[str, set[Path]] = defaultdict(set)  # cas -> fichiers de résultats qui le contiennent
+
+
 def resultats_automatises() -> dict[str, list[str]]:
     resultats = defaultdict(list)
     for fichier in sorted((ICI / "resultats").glob("*.csv")):
         for ligne in lire_csv(fichier):
             resultats[ligne["ID"]].append(ligne["Résultat"])
+            FICHIERS_RESULTATS[ligne["ID"]].add(fichier)
     return resultats
 
 
@@ -105,6 +109,13 @@ def main() -> None:
     par_cas = defaultdict(list)
     for numero, cas, _ in liste_preuves:
         par_cas[cas].append(numero)
+    numero_fichier = {f: n for n, _, f in liste_preuves}
+
+    def preuves_du_cas(cas: str) -> str:
+        """Résultats bruts qui contiennent le cas, puis ses fichiers de preuve propres (captures, mesures)."""
+        fichiers = sorted(numero_fichier[f] for f in FICHIERS_RESULTATS[cas] if f in numero_fichier)
+        propres = par_cas[cas]
+        return " ; ".join(x for x in (", ".join(fichiers), plage(propres) if propres else "") if x)
 
     def plage(numeros):
         return f"{numeros[0]} à {numeros[-1]}" if len(numeros) > 2 else ", ".join(numeros)
@@ -179,7 +190,7 @@ def main() -> None:
         commentaire = f" ({commentaires[c[0]]})" if commentaires.get(c[0]) else ""
         md.append(
             f"| {c[0]} | {c[1]} | {c[8]} | {c[10]} | {detail} | {statuts[c[0]]}{commentaire} | "
-            f"{plage(par_cas[c[0]]) if par_cas[c[0]] else '—'} |"
+            f"{preuves_du_cas(c[0]) or '—'} |"
         )
     (ICI / "bilan_execution.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
 

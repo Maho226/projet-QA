@@ -44,94 +44,94 @@
 
 | ID | Module | Objectif | Priorité | Technique | Mode | Statut |
 |---|---|---|---|---|---|---|
-| [CT-PAT-01](#ct-pat-01) | Patients | Enregistrer un patient complet (scénario nominal) | P1 | Scénario | M+A | Non exécuté |
-| [CT-PAT-02](#ct-pat-02) | Patients | Refuser un patient dont un champ obligatoire est vide ou hors domaine | P2 | Test négatif | M+A | Non exécuté |
-| [CT-PAT-03](#ct-pat-03) | Patients | Contrôler le format du téléphone (classes d'équivalence) | P2 | Classes d'équivalence | A | Non exécuté |
-| [CT-PAT-04](#ct-pat-04) | Patients | Contrôler les limites de la date de naissance | P2 | Valeurs limites | A | Non exécuté |
-| [CT-PAT-05](#ct-pat-05) | Patients | Adresse électronique facultative mais contrôlée | P3 | Classes d'équivalence | A | Non exécuté |
-| [CT-PAT-06](#ct-pat-06) | Patients | Refuser un doublon exact | P1 | Basé sur les risques (R03) | M+A | Non exécuté |
-| [CT-PAT-07](#ct-pat-07) | Patients | Refuser un doublon écrit avec une autre casse ou d'autres accents | P1 | Basé sur les risques (R03) | A | Non exécuté |
-| [CT-PAT-08](#ct-pat-08) | Patients | Modifier un patient sans altérer son identifiant ni sa date d'enregistrement | P2 | Scénario | M+A | Non exécuté |
-| [CT-PAT-09](#ct-pat-09) | Patients | Rechercher un patient par nom, identifiant ou téléphone | P3 | Classes d'équivalence | M+A | Non exécuté |
-| [CT-PAT-10](#ct-pat-10) | Patients | Archiver un patient : hors des listes actives, historique conservé, plus de rendez-vous | P2 | Scénario | M+A | Non exécuté |
-| [CT-PAT-11](#ct-pat-11) | Patients | Supprimer un patient selon les règles de gestion | P2 | Table de décision | A | Non exécuté |
-| [CT-PAT-12](#ct-pat-12) | Patients | Consulter la fiche et l'historique d'un patient | P2 | Scénario | M+A | Non exécuté |
-| [CT-PAT-13](#ct-pat-13) | Patients | Empêcher l'accès aux patients par un profil non autorisé | P1 | Test négatif | M+A | Non exécuté |
-| [CT-MED-01](#ct-med-01) | Médecins | Enregistrer un médecin (scénario nominal) | P2 | Scénario | A | Non exécuté |
-| [CT-MED-02](#ct-med-02) | Médecins | Refuser un numéro professionnel ou un e-mail déjà utilisé | P2 | Test négatif | A | Non exécuté |
-| [CT-MED-03](#ct-med-03) | Médecins | Refuser une spécialité inexistante ou un champ manquant | P2 | Test négatif | A | Non exécuté |
-| [CT-MED-04](#ct-med-04) | Médecins | Modifier un médecin et réaffecter sa spécialité | P2 | Scénario | A | Non exécuté |
-| [CT-MED-05](#ct-med-05) | Médecins | Lister les médecins d'une spécialité | P3 | Classes d'équivalence | A | Non exécuté |
-| [CT-MED-06](#ct-med-06) | Médecins | Suspendre puis réactiver un médecin ; effet sur la planification | P2 | Table de décision | A | Non exécuté |
-| [CT-MED-07](#ct-med-07) | Médecins | Calculer les disponibilités d'un médecin | P2 | Valeurs limites | A | Non exécuté |
-| [CT-MED-08](#ct-med-08) | Médecins | Refuser la gestion des médecins aux profils non autorisés | P1 | Test négatif | A | Non exécuté |
-| [CT-RDV-01](#ct-rdv-01) | Rendez-vous | Planifier un rendez-vous (scénario nominal) | P2 | Scénario | M+A | Non exécuté |
-| [CT-RDV-02](#ct-rdv-02) | Rendez-vous | Refuser un rendez-vous pour un patient inexistant ou archivé | P2 | Test négatif | A | Non exécuté |
-| [CT-RDV-03](#ct-rdv-03) | Rendez-vous | Refuser un rendez-vous avec un médecin suspendu | P2 | Test négatif | A | Non exécuté |
-| [CT-RDV-04](#ct-rdv-04) | Rendez-vous | Refuser une date passée ou invalide | P2 | Test négatif | A | Non exécuté |
-| [CT-RDV-05](#ct-rdv-05) | Rendez-vous | Respecter les limites des horaires de consultation | P2 | Valeurs limites | A | Non exécuté |
-| [CT-RDV-06](#ct-rdv-06) | Rendez-vous | Respecter les limites de durée | P3 | Valeurs limites | A | Non exécuté |
-| [CT-RDV-07](#ct-rdv-07) | Rendez-vous | Refuser un rendez-vous qui commence pendant un rendez-vous existant | P2 | Table de décision | A | Non exécuté |
-| [CT-RDV-08](#ct-rdv-08) | Rendez-vous | Refuser un rendez-vous qui commence avant un rendez-vous existant et le chevauche | P2 | Table de décision | M+A | Non exécuté |
-| [CT-RDV-09](#ct-rdv-09) | Rendez-vous | Accepter les rendez-vous consécutifs ou chez un autre médecin | P2 | Table de décision | A | Non exécuté |
-| [CT-RDV-10](#ct-rdv-10) | Rendez-vous | Modifier puis reporter un rendez-vous avec les mêmes contrôles | P2 | Scénario | M+A | Non exécuté |
-| [CT-RDV-11](#ct-rdv-11) | Rendez-vous | Annuler un rendez-vous : retiré des actifs, créneau libéré, plus modifiable | P2 | Scénario | M+A | Non exécuté |
-| [CT-RDV-12](#ct-rdv-12) | Rendez-vous | Consulter les rendez-vous d'un patient et d'un médecin | P3 | Classes d'équivalence | A | Non exécuté |
-| [CT-RDV-13](#ct-rdv-13) | Rendez-vous | Refuser la gestion des rendez-vous aux profils non autorisés | P1 | Test négatif | A | Non exécuté |
-| [CT-AUT-01](#ct-aut-01) | Authentification | Se connecter avec chacun des quatre profils | P1 | Scénario | M+A | Non exécuté |
-| [CT-AUT-02](#ct-aut-02) | Authentification | Afficher le même message d'échec que l'identifiant existe ou non | P1 | Test négatif | M+A | Non exécuté |
-| [CT-AUT-03](#ct-aut-03) | Authentification | Verrouiller le compte après 5 échecs pendant 15 minutes | P1 | Valeurs limites | A | Non exécuté |
-| [CT-AUT-04](#ct-aut-04) | Authentification | Invalider la session à la déconnexion | P1 | Basé sur les risques (R07) | M+A | Non exécuté |
-| [CT-AUT-05](#ct-aut-05) | Authentification | Expirer la session après 30 minutes d'inactivité | P1 | Valeurs limites | A | Non exécuté |
-| [CT-AUT-06](#ct-aut-06) | Authentification | Protéger le cookie et le jeton de session | P1 | Basé sur les risques (R07) | M+A | Non exécuté |
-| [CT-AUT-07](#ct-aut-07) | Authentification | Modifier son mot de passe selon la politique | P2 | Classes d'équivalence | A | Non exécuté |
-| [CT-AUT-08](#ct-aut-08) | Authentification | Réinitialiser un mot de passe oublié | P1 | Scénario | A | Non exécuté |
-| [CT-AUT-09](#ct-aut-09) | Authentification | Ne jamais stocker les mots de passe en clair | P1 | Basé sur les risques (R06) | A | Non exécuté |
-| [CT-AUT-10](#ct-aut-10) | Authentification | Refuser l'accès sans authentification | P1 | Test négatif | M+A | Non exécuté |
-| [CT-AUT-11](#ct-aut-11) | Authentification | Appliquer la matrice des droits par accès direct à l'API | P1 | Table de décision | A | Non exécuté |
-| [CT-AUT-12](#ct-aut-12) | Authentification | Résister à l'injection SQL dans les champs de saisie (environnement autorisé) | P2 | Basé sur les risques (R08) | A | Non exécuté |
-| [CT-AUT-13](#ct-aut-13) | Authentification | Neutraliser le script intersite (XSS) à l'affichage | P2 | Basé sur les risques (R08) | M+A | Non exécuté |
-| [CT-DOS-01](#ct-dos-01) | Dossiers médicaux | Créer le dossier médical d'un patient pris en charge | P1 | Scénario | A | Non exécuté |
-| [CT-DOS-02](#ct-dos-02) | Dossiers médicaux | Refuser un second dossier pour le même patient | P1 | Test négatif | A | Non exécuté |
-| [CT-DOS-03](#ct-dos-03) | Dossiers médicaux | Consulter un dossier en tant que médecin autorisé ; consultation tracée | P1 | Scénario | A | Non exécuté |
-| [CT-DOS-04](#ct-dos-04) | Dossiers médicaux | Refuser le dossier à un médecin qui n'a pas le patient en charge ; refus tracé | P1 | Basé sur les risques (R01) | A | Non exécuté |
-| [CT-DOS-05](#ct-dos-05) | Dossiers médicaux | Refuser le dossier aux profils non médicaux (accès direct) | P1 | Basé sur les risques (R01) | A | Non exécuté |
-| [CT-DOS-06](#ct-dos-06) | Dossiers médicaux | Modifier les antécédents avec conservation de la version précédente | P1 | Basé sur les risques (R09) | A | Non exécuté |
-| [CT-DOS-07](#ct-dos-07) | Dossiers médicaux | Ajouter une observation datée et signée | P2 | Scénario | A | Non exécuté |
-| [CT-DOS-08](#ct-dos-08) | Dossiers médicaux | Consulter l'historique des consultations depuis le dossier | P3 | Scénario | A | Non exécuté |
-| [CT-DOS-09](#ct-dos-09) | Dossiers médicaux | Ne divulguer aucune donnée médicale dans les erreurs et les journaux | P1 | Basé sur les risques (R02) | A | Non exécuté |
-| [CT-DOS-10](#ct-dos-10) | Dossiers médicaux | Garantir que le journal d'audit n'est ni modifiable ni supprimable | P2 | Basé sur les risques (R09) | A | Non exécuté |
-| [CT-HOS-01](#ct-hos-01) | Hospitalisations | Admettre un patient (scénario nominal) | P1 | Scénario | M+A | Non exécuté |
-| [CT-HOS-02](#ct-hos-02) | Hospitalisations | Refuser l'admission d'un patient inexistant ou archivé | P2 | Test négatif | A | Non exécuté |
-| [CT-HOS-03](#ct-hos-03) | Hospitalisations | Refuser une seconde hospitalisation en cours | P1 | Basé sur les risques (R10) | A | Non exécuté |
-| [CT-HOS-04](#ct-hos-04) | Hospitalisations | Refuser un médecin suspendu ou un service inexistant | P2 | Test négatif | A | Non exécuté |
-| [CT-HOS-05](#ct-hos-05) | Hospitalisations | Refuser une date d'admission future | P2 | Valeurs limites | A | Non exécuté |
-| [CT-HOS-06](#ct-hos-06) | Hospitalisations | Refuser une date de sortie antérieure à l'admission (valeurs limites) | P1 | Valeurs limites | A | Non exécuté |
-| [CT-HOS-07](#ct-hos-07) | Hospitalisations | Enregistrer la sortie et mettre à jour le statut | P1 | Scénario | A | Non exécuté |
-| [CT-HOS-08](#ct-hos-08) | Hospitalisations | Refuser toute action sur un séjour terminé | P2 | Test négatif | A | Non exécuté |
-| [CT-HOS-09](#ct-hos-09) | Hospitalisations | Réaffecter le service et le médecin d'un séjour ; consulter les séjours | P3 | Scénario | A | Non exécuté |
-| [CT-HOS-10](#ct-hos-10) | Hospitalisations | Limiter l'accès aux hospitalisations selon le profil | P1 | Test négatif | A | Non exécuté |
-| [CT-TDB-01](#ct-tdb-01) | Tableau de bord | Afficher le nombre total de patients conforme à la base | P2 | Scénario | M+A | Non exécuté |
-| [CT-TDB-02](#ct-tdb-02) | Tableau de bord | Afficher le nombre de médecins actifs conforme à la base | P2 | Scénario | M+A | Non exécuté |
-| [CT-TDB-03](#ct-tdb-03) | Tableau de bord | Afficher les rendez-vous du jour sans les rendez-vous annulés | P2 | Basé sur les risques (R11) | M+A | Non exécuté |
-| [CT-TDB-04](#ct-tdb-04) | Tableau de bord | Mettre à jour les hospitalisations en cours après une sortie | P2 | Scénario | A | Non exécuté |
-| [CT-TDB-05](#ct-tdb-05) | Tableau de bord | Afficher les consultations par spécialité conformes à la base | P2 | Scénario | M+A | Non exécuté |
-| [CT-TDB-06](#ct-tdb-06) | Tableau de bord | Filtrer par période (valeurs limites et période invalide) | P3 | Valeurs limites | M+A | Non exécuté |
-| [CT-TDB-07](#ct-tdb-07) | Tableau de bord | Adapter les indicateurs au profil | P2 | Table de décision | A | Non exécuté |
-| [CT-TDB-08](#ct-tdb-08) | Tableau de bord | N'afficher au responsable que des données agrégées | P1 | Basé sur les risques (R01) | M+A | Non exécuté |
-| [CT-NF-01](#ct-nf-01) | Performance | Mesurer les temps de réponse des opérations principales | P2 | Basé sur les risques (R12) | A | Non exécuté |
-| [CT-NF-02](#ct-nf-02) | Performance | Tenir la charge de 20 utilisateurs simultanés | P2 | Basé sur les risques (R12) | A | Non exécuté |
-| [CT-NF-03](#ct-nf-03) | Performance | Observer l'utilisation des ressources sous charge | P3 | Basé sur les risques (R12) | M+A | Non exécuté |
-| [CT-NF-04](#ct-nf-04) | Compatibilité | Exécuter le parcours principal sur trois moteurs de navigateur | P3 | Scénario | A | Non exécuté |
-| [CT-NF-05](#ct-nf-05) | Compatibilité | Vérifier les navigateurs installés : Chrome et Edge | P3 | Scénario | M+A | Non exécuté |
-| [CT-NF-06](#ct-nf-06) | Compatibilité | Vérifier l'affichage sur quatre tailles d'écran | P3 | Classes d'équivalence | M+A | Non exécuté |
-| [CT-NF-07](#ct-nf-07) | Fiabilité | Reprendre après une indisponibilité du serveur, sans perte de données | P2 | Scénario | M | Non exécuté |
-| [CT-NF-08](#ct-nf-08) | Fiabilité | Garder des données cohérentes après une opération interrompue | P1 | Basé sur les risques (R13) | A | Non exécuté |
-| [CT-NF-09](#ct-nf-09) | Fiabilité | Gérer une coupure réseau pendant la saisie d'un formulaire | P2 | Basé sur les risques (R13) | A | Non exécuté |
-| [CT-NF-10](#ct-nf-10) | Sécurité | Chiffrer les échanges (HTTPS de préproduction) | P2 | Basé sur les risques (R07) | M | Non exécuté |
-| [CT-NF-11](#ct-nf-11) | Sécurité | Masquer les détails d'une erreur interne | P1 | Basé sur les risques (R02) | A | Non exécuté |
-| [CT-NF-12](#ct-nf-12) | Maintenabilité | Analyser le code et rejouer les tests à chaque modification (intégration continue) | P3 | Scénario | A | Non exécuté |
-| [CT-NF-13](#ct-nf-13) | Conformité | Vérifier que les essais n'utilisent que des données fictives | P2 | Basé sur les risques (R15) | A | Non exécuté |
+| [CT-PAT-01](#ct-pat-01) | Patients | Enregistrer un patient complet (scénario nominal) | P1 | Scénario | M+A | Réussi |
+| [CT-PAT-02](#ct-pat-02) | Patients | Refuser un patient dont un champ obligatoire est vide ou hors domaine | P2 | Test négatif | M+A | Réussi |
+| [CT-PAT-03](#ct-pat-03) | Patients | Contrôler le format du téléphone (classes d'équivalence) | P2 | Classes d'équivalence | A | Réussi |
+| [CT-PAT-04](#ct-pat-04) | Patients | Contrôler les limites de la date de naissance | P2 | Valeurs limites | A | Réussi |
+| [CT-PAT-05](#ct-pat-05) | Patients | Adresse électronique facultative mais contrôlée | P3 | Classes d'équivalence | A | Réussi |
+| [CT-PAT-06](#ct-pat-06) | Patients | Refuser un doublon exact | P1 | Basé sur les risques (R03) | M+A | Réussi |
+| [CT-PAT-07](#ct-pat-07) | Patients | Refuser un doublon écrit avec une autre casse ou d'autres accents | P1 | Basé sur les risques (R03) | A | Échoué |
+| [CT-PAT-08](#ct-pat-08) | Patients | Modifier un patient sans altérer son identifiant ni sa date d'enregistrement | P2 | Scénario | M+A | Réussi |
+| [CT-PAT-09](#ct-pat-09) | Patients | Rechercher un patient par nom, identifiant ou téléphone | P3 | Classes d'équivalence | M+A | Réussi |
+| [CT-PAT-10](#ct-pat-10) | Patients | Archiver un patient : hors des listes actives, historique conservé, plus de rendez-vous | P2 | Scénario | M+A | Réussi |
+| [CT-PAT-11](#ct-pat-11) | Patients | Supprimer un patient selon les règles de gestion | P2 | Table de décision | A | Réussi |
+| [CT-PAT-12](#ct-pat-12) | Patients | Consulter la fiche et l'historique d'un patient | P2 | Scénario | M+A | Réussi |
+| [CT-PAT-13](#ct-pat-13) | Patients | Empêcher l'accès aux patients par un profil non autorisé | P1 | Test négatif | M+A | Réussi |
+| [CT-MED-01](#ct-med-01) | Médecins | Enregistrer un médecin (scénario nominal) | P2 | Scénario | A | Réussi |
+| [CT-MED-02](#ct-med-02) | Médecins | Refuser un numéro professionnel ou un e-mail déjà utilisé | P2 | Test négatif | A | Réussi |
+| [CT-MED-03](#ct-med-03) | Médecins | Refuser une spécialité inexistante ou un champ manquant | P2 | Test négatif | A | Réussi |
+| [CT-MED-04](#ct-med-04) | Médecins | Modifier un médecin et réaffecter sa spécialité | P2 | Scénario | A | Réussi |
+| [CT-MED-05](#ct-med-05) | Médecins | Lister les médecins d'une spécialité | P3 | Classes d'équivalence | A | Réussi |
+| [CT-MED-06](#ct-med-06) | Médecins | Suspendre puis réactiver un médecin ; effet sur la planification | P2 | Table de décision | A | Réussi |
+| [CT-MED-07](#ct-med-07) | Médecins | Calculer les disponibilités d'un médecin | P2 | Valeurs limites | A | Réussi |
+| [CT-MED-08](#ct-med-08) | Médecins | Refuser la gestion des médecins aux profils non autorisés | P1 | Test négatif | A | Réussi |
+| [CT-RDV-01](#ct-rdv-01) | Rendez-vous | Planifier un rendez-vous (scénario nominal) | P2 | Scénario | M+A | Réussi |
+| [CT-RDV-02](#ct-rdv-02) | Rendez-vous | Refuser un rendez-vous pour un patient inexistant ou archivé | P2 | Test négatif | A | Réussi |
+| [CT-RDV-03](#ct-rdv-03) | Rendez-vous | Refuser un rendez-vous avec un médecin suspendu | P2 | Test négatif | A | Réussi |
+| [CT-RDV-04](#ct-rdv-04) | Rendez-vous | Refuser une date passée ou invalide | P2 | Test négatif | A | Réussi |
+| [CT-RDV-05](#ct-rdv-05) | Rendez-vous | Respecter les limites des horaires de consultation | P2 | Valeurs limites | A | Réussi |
+| [CT-RDV-06](#ct-rdv-06) | Rendez-vous | Respecter les limites de durée | P3 | Valeurs limites | A | Réussi |
+| [CT-RDV-07](#ct-rdv-07) | Rendez-vous | Refuser un rendez-vous qui commence pendant un rendez-vous existant | P2 | Table de décision | A | Réussi |
+| [CT-RDV-08](#ct-rdv-08) | Rendez-vous | Refuser un rendez-vous qui commence avant un rendez-vous existant et le chevauche | P2 | Table de décision | M+A | Échoué |
+| [CT-RDV-09](#ct-rdv-09) | Rendez-vous | Accepter les rendez-vous consécutifs ou chez un autre médecin | P2 | Table de décision | A | Réussi |
+| [CT-RDV-10](#ct-rdv-10) | Rendez-vous | Modifier puis reporter un rendez-vous avec les mêmes contrôles | P2 | Scénario | M+A | Réussi |
+| [CT-RDV-11](#ct-rdv-11) | Rendez-vous | Annuler un rendez-vous : retiré des actifs, créneau libéré, plus modifiable | P2 | Scénario | M+A | Réussi |
+| [CT-RDV-12](#ct-rdv-12) | Rendez-vous | Consulter les rendez-vous d'un patient et d'un médecin | P3 | Classes d'équivalence | A | Réussi |
+| [CT-RDV-13](#ct-rdv-13) | Rendez-vous | Refuser la gestion des rendez-vous aux profils non autorisés | P1 | Test négatif | A | Réussi |
+| [CT-AUT-01](#ct-aut-01) | Authentification | Se connecter avec chacun des quatre profils | P1 | Scénario | M+A | Réussi |
+| [CT-AUT-02](#ct-aut-02) | Authentification | Afficher le même message d'échec que l'identifiant existe ou non | P1 | Test négatif | M+A | Réussi |
+| [CT-AUT-03](#ct-aut-03) | Authentification | Verrouiller le compte après 5 échecs pendant 15 minutes | P1 | Valeurs limites | A | Réussi |
+| [CT-AUT-04](#ct-aut-04) | Authentification | Invalider la session à la déconnexion | P1 | Basé sur les risques (R07) | M+A | Échoué |
+| [CT-AUT-05](#ct-aut-05) | Authentification | Expirer la session après 30 minutes d'inactivité | P1 | Valeurs limites | A | Réussi |
+| [CT-AUT-06](#ct-aut-06) | Authentification | Protéger le cookie et le jeton de session | P1 | Basé sur les risques (R07) | M+A | Réussi |
+| [CT-AUT-07](#ct-aut-07) | Authentification | Modifier son mot de passe selon la politique | P2 | Classes d'équivalence | A | Réussi |
+| [CT-AUT-08](#ct-aut-08) | Authentification | Réinitialiser un mot de passe oublié | P1 | Scénario | A | Réussi |
+| [CT-AUT-09](#ct-aut-09) | Authentification | Ne jamais stocker les mots de passe en clair | P1 | Basé sur les risques (R06) | A | Réussi |
+| [CT-AUT-10](#ct-aut-10) | Authentification | Refuser l'accès sans authentification | P1 | Test négatif | M+A | Réussi |
+| [CT-AUT-11](#ct-aut-11) | Authentification | Appliquer la matrice des droits par accès direct à l'API | P1 | Table de décision | A | Échoué |
+| [CT-AUT-12](#ct-aut-12) | Authentification | Résister à l'injection SQL dans les champs de saisie (environnement autorisé) | P2 | Basé sur les risques (R08) | A | Réussi |
+| [CT-AUT-13](#ct-aut-13) | Authentification | Neutraliser le script intersite (XSS) à l'affichage | P2 | Basé sur les risques (R08) | M+A | Réussi |
+| [CT-DOS-01](#ct-dos-01) | Dossiers médicaux | Créer le dossier médical d'un patient pris en charge | P1 | Scénario | A | Réussi |
+| [CT-DOS-02](#ct-dos-02) | Dossiers médicaux | Refuser un second dossier pour le même patient | P1 | Test négatif | A | Réussi |
+| [CT-DOS-03](#ct-dos-03) | Dossiers médicaux | Consulter un dossier en tant que médecin autorisé ; consultation tracée | P1 | Scénario | A | Réussi |
+| [CT-DOS-04](#ct-dos-04) | Dossiers médicaux | Refuser le dossier à un médecin qui n'a pas le patient en charge ; refus tracé | P1 | Basé sur les risques (R01) | A | Réussi |
+| [CT-DOS-05](#ct-dos-05) | Dossiers médicaux | Refuser le dossier aux profils non médicaux (accès direct) | P1 | Basé sur les risques (R01) | A | Échoué |
+| [CT-DOS-06](#ct-dos-06) | Dossiers médicaux | Modifier les antécédents avec conservation de la version précédente | P1 | Basé sur les risques (R09) | A | Réussi |
+| [CT-DOS-07](#ct-dos-07) | Dossiers médicaux | Ajouter une observation datée et signée | P2 | Scénario | A | Réussi |
+| [CT-DOS-08](#ct-dos-08) | Dossiers médicaux | Consulter l'historique des consultations depuis le dossier | P3 | Scénario | A | Réussi |
+| [CT-DOS-09](#ct-dos-09) | Dossiers médicaux | Ne divulguer aucune donnée médicale dans les erreurs et les journaux | P1 | Basé sur les risques (R02) | A | Réussi |
+| [CT-DOS-10](#ct-dos-10) | Dossiers médicaux | Garantir que le journal d'audit n'est ni modifiable ni supprimable | P2 | Basé sur les risques (R09) | A | Réussi |
+| [CT-HOS-01](#ct-hos-01) | Hospitalisations | Admettre un patient (scénario nominal) | P1 | Scénario | M+A | Réussi |
+| [CT-HOS-02](#ct-hos-02) | Hospitalisations | Refuser l'admission d'un patient inexistant ou archivé | P2 | Test négatif | A | Réussi |
+| [CT-HOS-03](#ct-hos-03) | Hospitalisations | Refuser une seconde hospitalisation en cours | P1 | Basé sur les risques (R10) | A | Réussi |
+| [CT-HOS-04](#ct-hos-04) | Hospitalisations | Refuser un médecin suspendu ou un service inexistant | P2 | Test négatif | A | Réussi |
+| [CT-HOS-05](#ct-hos-05) | Hospitalisations | Refuser une date d'admission future | P2 | Valeurs limites | A | Réussi |
+| [CT-HOS-06](#ct-hos-06) | Hospitalisations | Refuser une date de sortie antérieure à l'admission (valeurs limites) | P1 | Valeurs limites | A | Échoué |
+| [CT-HOS-07](#ct-hos-07) | Hospitalisations | Enregistrer la sortie et mettre à jour le statut | P1 | Scénario | A | Réussi |
+| [CT-HOS-08](#ct-hos-08) | Hospitalisations | Refuser toute action sur un séjour terminé | P2 | Test négatif | A | Réussi |
+| [CT-HOS-09](#ct-hos-09) | Hospitalisations | Réaffecter le service et le médecin d'un séjour ; consulter les séjours | P3 | Scénario | A | Réussi |
+| [CT-HOS-10](#ct-hos-10) | Hospitalisations | Limiter l'accès aux hospitalisations selon le profil | P1 | Test négatif | A | Réussi |
+| [CT-TDB-01](#ct-tdb-01) | Tableau de bord | Afficher le nombre total de patients conforme à la base | P2 | Scénario | M+A | Réussi |
+| [CT-TDB-02](#ct-tdb-02) | Tableau de bord | Afficher le nombre de médecins actifs conforme à la base | P2 | Scénario | M+A | Réussi |
+| [CT-TDB-03](#ct-tdb-03) | Tableau de bord | Afficher les rendez-vous du jour sans les rendez-vous annulés | P2 | Basé sur les risques (R11) | M+A | Échoué |
+| [CT-TDB-04](#ct-tdb-04) | Tableau de bord | Mettre à jour les hospitalisations en cours après une sortie | P2 | Scénario | A | Réussi |
+| [CT-TDB-05](#ct-tdb-05) | Tableau de bord | Afficher les consultations par spécialité conformes à la base | P2 | Scénario | M+A | Réussi |
+| [CT-TDB-06](#ct-tdb-06) | Tableau de bord | Filtrer par période (valeurs limites et période invalide) | P3 | Valeurs limites | M+A | Réussi |
+| [CT-TDB-07](#ct-tdb-07) | Tableau de bord | Adapter les indicateurs au profil | P2 | Table de décision | A | Réussi |
+| [CT-TDB-08](#ct-tdb-08) | Tableau de bord | N'afficher au responsable que des données agrégées | P1 | Basé sur les risques (R01) | M+A | Réussi |
+| [CT-NF-01](#ct-nf-01) | Performance | Mesurer les temps de réponse des opérations principales | P2 | Basé sur les risques (R12) | A | Réussi |
+| [CT-NF-02](#ct-nf-02) | Performance | Tenir la charge de 20 utilisateurs simultanés | P2 | Basé sur les risques (R12) | A | Réussi |
+| [CT-NF-03](#ct-nf-03) | Performance | Observer l'utilisation des ressources sous charge | P3 | Basé sur les risques (R12) | M+A | Réussi |
+| [CT-NF-04](#ct-nf-04) | Compatibilité | Exécuter le parcours principal sur trois moteurs de navigateur | P3 | Scénario | A | Réussi |
+| [CT-NF-05](#ct-nf-05) | Compatibilité | Vérifier les navigateurs installés : Chrome et Edge | P3 | Scénario | M+A | Réussi |
+| [CT-NF-06](#ct-nf-06) | Compatibilité | Vérifier l'affichage sur quatre tailles d'écran | P3 | Classes d'équivalence | M+A | Échoué |
+| [CT-NF-07](#ct-nf-07) | Fiabilité | Reprendre après une indisponibilité du serveur, sans perte de données | P2 | Scénario | M | Réussi |
+| [CT-NF-08](#ct-nf-08) | Fiabilité | Garder des données cohérentes après une opération interrompue | P1 | Basé sur les risques (R13) | A | Réussi |
+| [CT-NF-09](#ct-nf-09) | Fiabilité | Gérer une coupure réseau pendant la saisie d'un formulaire | P2 | Basé sur les risques (R13) | A | Réussi |
+| [CT-NF-10](#ct-nf-10) | Sécurité | Chiffrer les échanges (HTTPS de préproduction) | P2 | Basé sur les risques (R07) | M | Réussi |
+| [CT-NF-11](#ct-nf-11) | Sécurité | Masquer les détails d'une erreur interne | P1 | Basé sur les risques (R02) | A | Réussi |
+| [CT-NF-12](#ct-nf-12) | Maintenabilité | Analyser le code et rejouer les tests à chaque modification (intégration continue) | P3 | Scénario | A | Réussi |
+| [CT-NF-13](#ct-nf-13) | Conformité | Vérifier que les essais n'utilisent que des données fictives | P2 | Basé sur les risques (R15) | A | Réussi |
 
 ## Fiches détaillées
 
@@ -152,7 +152,7 @@
 | Priorité | P1 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-02
 
@@ -169,7 +169,7 @@
 | Priorité | P2 |
 | Technique | Test négatif |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-03
 
@@ -186,7 +186,7 @@
 | Priorité | P2 |
 | Technique | Classes d'équivalence |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-04
 
@@ -203,7 +203,7 @@
 | Priorité | P2 |
 | Technique | Valeurs limites |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-05
 
@@ -220,7 +220,7 @@
 | Priorité | P3 |
 | Technique | Classes d'équivalence |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-06
 
@@ -237,7 +237,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R03) |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-07
 
@@ -254,7 +254,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R03) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Échoué |
 
 #### CT-PAT-08
 
@@ -271,7 +271,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-09
 
@@ -288,7 +288,7 @@
 | Priorité | P3 |
 | Technique | Classes d'équivalence |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-10
 
@@ -305,7 +305,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-11
 
@@ -322,7 +322,7 @@
 | Priorité | P2 |
 | Technique | Table de décision |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-12
 
@@ -339,7 +339,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-PAT-13
 
@@ -356,7 +356,7 @@
 | Priorité | P1 |
 | Technique | Test négatif |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Médecins
 
@@ -375,7 +375,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-MED-02
 
@@ -392,7 +392,7 @@
 | Priorité | P2 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-MED-03
 
@@ -409,7 +409,7 @@
 | Priorité | P2 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-MED-04
 
@@ -426,7 +426,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-MED-05
 
@@ -443,7 +443,7 @@
 | Priorité | P3 |
 | Technique | Classes d'équivalence |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-MED-06
 
@@ -460,7 +460,7 @@
 | Priorité | P2 |
 | Technique | Table de décision |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-MED-07
 
@@ -477,7 +477,7 @@
 | Priorité | P2 |
 | Technique | Valeurs limites |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-MED-08
 
@@ -494,7 +494,7 @@
 | Priorité | P1 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Rendez-vous
 
@@ -513,7 +513,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-02
 
@@ -530,7 +530,7 @@
 | Priorité | P2 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-03
 
@@ -547,7 +547,7 @@
 | Priorité | P2 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-04
 
@@ -564,7 +564,7 @@
 | Priorité | P2 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-05
 
@@ -581,7 +581,7 @@
 | Priorité | P2 |
 | Technique | Valeurs limites |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-06
 
@@ -598,7 +598,7 @@
 | Priorité | P3 |
 | Technique | Valeurs limites |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-07
 
@@ -615,7 +615,7 @@
 | Priorité | P2 |
 | Technique | Table de décision |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-08
 
@@ -632,7 +632,7 @@
 | Priorité | P2 |
 | Technique | Table de décision |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Échoué |
 
 #### CT-RDV-09
 
@@ -649,7 +649,7 @@
 | Priorité | P2 |
 | Technique | Table de décision |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-10
 
@@ -666,7 +666,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-11
 
@@ -683,7 +683,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-12
 
@@ -700,7 +700,7 @@
 | Priorité | P3 |
 | Technique | Classes d'équivalence |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-RDV-13
 
@@ -717,7 +717,7 @@
 | Priorité | P1 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Authentification
 
@@ -736,7 +736,7 @@
 | Priorité | P1 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-AUT-02
 
@@ -753,7 +753,7 @@
 | Priorité | P1 |
 | Technique | Test négatif |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-AUT-03
 
@@ -770,7 +770,7 @@
 | Priorité | P1 |
 | Technique | Valeurs limites |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-AUT-04
 
@@ -787,7 +787,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R07) |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Échoué |
 
 #### CT-AUT-05
 
@@ -804,7 +804,7 @@
 | Priorité | P1 |
 | Technique | Valeurs limites |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-AUT-06
 
@@ -821,7 +821,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R07) |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-AUT-07
 
@@ -838,7 +838,7 @@
 | Priorité | P2 |
 | Technique | Classes d'équivalence |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-AUT-08
 
@@ -855,7 +855,7 @@
 | Priorité | P1 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-AUT-09
 
@@ -872,7 +872,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R06) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-AUT-10
 
@@ -889,7 +889,7 @@
 | Priorité | P1 |
 | Technique | Test négatif |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-AUT-11
 
@@ -906,7 +906,7 @@
 | Priorité | P1 |
 | Technique | Table de décision |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Échoué |
 
 #### CT-AUT-12
 
@@ -923,7 +923,7 @@
 | Priorité | P2 |
 | Technique | Basé sur les risques (R08) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-AUT-13
 
@@ -940,7 +940,7 @@
 | Priorité | P2 |
 | Technique | Basé sur les risques (R08) |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Dossiers médicaux
 
@@ -959,7 +959,7 @@
 | Priorité | P1 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-DOS-02
 
@@ -976,7 +976,7 @@
 | Priorité | P1 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-DOS-03
 
@@ -993,7 +993,7 @@
 | Priorité | P1 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-DOS-04
 
@@ -1010,7 +1010,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R01) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-DOS-05
 
@@ -1027,7 +1027,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R01) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Échoué |
 
 #### CT-DOS-06
 
@@ -1044,7 +1044,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R09) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-DOS-07
 
@@ -1061,7 +1061,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-DOS-08
 
@@ -1078,7 +1078,7 @@
 | Priorité | P3 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-DOS-09
 
@@ -1095,7 +1095,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R02) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-DOS-10
 
@@ -1112,7 +1112,7 @@
 | Priorité | P2 |
 | Technique | Basé sur les risques (R09) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Hospitalisations
 
@@ -1131,7 +1131,7 @@
 | Priorité | P1 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-HOS-02
 
@@ -1148,7 +1148,7 @@
 | Priorité | P2 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-HOS-03
 
@@ -1165,7 +1165,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R10) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-HOS-04
 
@@ -1182,7 +1182,7 @@
 | Priorité | P2 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-HOS-05
 
@@ -1199,7 +1199,7 @@
 | Priorité | P2 |
 | Technique | Valeurs limites |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-HOS-06
 
@@ -1216,7 +1216,7 @@
 | Priorité | P1 |
 | Technique | Valeurs limites |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Échoué |
 
 #### CT-HOS-07
 
@@ -1233,7 +1233,7 @@
 | Priorité | P1 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-HOS-08
 
@@ -1250,7 +1250,7 @@
 | Priorité | P2 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-HOS-09
 
@@ -1267,7 +1267,7 @@
 | Priorité | P3 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-HOS-10
 
@@ -1284,7 +1284,7 @@
 | Priorité | P1 |
 | Technique | Test négatif |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Tableau de bord
 
@@ -1303,7 +1303,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-TDB-02
 
@@ -1320,7 +1320,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-TDB-03
 
@@ -1337,7 +1337,7 @@
 | Priorité | P2 |
 | Technique | Basé sur les risques (R11) |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Échoué |
 
 #### CT-TDB-04
 
@@ -1354,7 +1354,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-TDB-05
 
@@ -1371,7 +1371,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-TDB-06
 
@@ -1388,7 +1388,7 @@
 | Priorité | P3 |
 | Technique | Valeurs limites |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-TDB-07
 
@@ -1405,7 +1405,7 @@
 | Priorité | P2 |
 | Technique | Table de décision |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-TDB-08
 
@@ -1422,7 +1422,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R01) |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Performance
 
@@ -1441,7 +1441,7 @@
 | Priorité | P2 |
 | Technique | Basé sur les risques (R12) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-NF-02
 
@@ -1458,7 +1458,7 @@
 | Priorité | P2 |
 | Technique | Basé sur les risques (R12) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-NF-03
 
@@ -1475,7 +1475,7 @@
 | Priorité | P3 |
 | Technique | Basé sur les risques (R12) |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Compatibilité
 
@@ -1494,7 +1494,7 @@
 | Priorité | P3 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-NF-05
 
@@ -1511,7 +1511,7 @@
 | Priorité | P3 |
 | Technique | Scénario |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-NF-06
 
@@ -1528,7 +1528,7 @@
 | Priorité | P3 |
 | Technique | Classes d'équivalence |
 | Mode | M+A |
-| Statut | Non exécuté |
+| Statut | Échoué |
 
 ### Fiabilité
 
@@ -1547,7 +1547,7 @@
 | Priorité | P2 |
 | Technique | Scénario |
 | Mode | M |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-NF-08
 
@@ -1564,7 +1564,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R13) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-NF-09
 
@@ -1581,7 +1581,7 @@
 | Priorité | P2 |
 | Technique | Basé sur les risques (R13) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Sécurité
 
@@ -1600,7 +1600,7 @@
 | Priorité | P2 |
 | Technique | Basé sur les risques (R07) |
 | Mode | M |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 #### CT-NF-11
 
@@ -1617,7 +1617,7 @@
 | Priorité | P1 |
 | Technique | Basé sur les risques (R02) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Maintenabilité
 
@@ -1636,7 +1636,7 @@
 | Priorité | P3 |
 | Technique | Scénario |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
 
 ### Conformité
 
@@ -1655,4 +1655,4 @@
 | Priorité | P2 |
 | Technique | Basé sur les risques (R15) |
 | Mode | A |
-| Statut | Non exécuté |
+| Statut | Réussi |
