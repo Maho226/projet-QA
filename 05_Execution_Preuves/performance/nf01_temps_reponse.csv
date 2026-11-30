@@ -1,0 +1,6 @@
+operation;appels;erreurs;moyenne_ms;p50_ms;p95_ms;max_ms;seuil_ms;conforme
+Connexion;100;0;36.2;34.0;46.2;52.9;1000;oui
+Liste des patients;100;0;8.8;8.4;17.7;32.4;1000;oui
+Recherche de patient;100;0;7.8;7.7;9.6;13.6;1000;oui
+Création de rendez-vous;100;0;17.3;17.1;22.2;27.9;1000;oui
+Tableau de bord;100;0;7.9;7.5;10.2;17.7;2000;oui

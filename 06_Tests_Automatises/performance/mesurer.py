@@ -117,23 +117,38 @@ def temps_de_reponse(appels: int) -> list[dict]:
 
 # ------------------------------------------------------------------ CT-NF-03
 class Echantillonneur(threading.Thread):
+    """Processeur et mémoire du serveur, une mesure par seconde.
+
+    Sous Windows, le python.exe d'un environnement virtuel est un lanceur qui démarre le vrai interpréteur
+    comme processus enfant : on mesure donc l'arbre de processus (le lanceur et ses descendants), additionné.
+    """
+
     def __init__(self, pid: int):
         super().__init__(daemon=True)
-        self.processus = psutil.Process(pid)
+        self.racine = psutil.Process(pid)
+        self.suivis: dict[int, psutil.Process] = {}
         self.mesures: list[tuple[float, float, float]] = []
         self.arret = threading.Event()
 
+    def _arbre(self) -> list[psutil.Process]:
+        for p in [self.racine, *self.racine.children(recursive=True)]:
+            if p.pid not in self.suivis:
+                p.cpu_percent(None)  # première lecture : point de départ du calcul
+                self.suivis[p.pid] = p
+        return [p for p in self.suivis.values() if p.is_running()]
+
     def run(self):
-        self.processus.cpu_percent(None)
+        self._arbre()
         depart = time.perf_counter()
         while not self.arret.wait(1):
-            self.mesures.append(
-                (
-                    round(time.perf_counter() - depart, 1),
-                    self.processus.cpu_percent(None),
-                    round(self.processus.memory_info().rss / 2**20, 1),
-                )
-            )
+            cpu, memoire = 0.0, 0
+            for p in self._arbre():
+                try:
+                    cpu += p.cpu_percent(None)
+                    memoire += p.memory_info().rss
+                except psutil.Error:
+                    continue
+            self.mesures.append((round(time.perf_counter() - depart, 1), round(cpu, 1), round(memoire / 2**20, 1)))
 
 
 # ------------------------------------------------------------------ CT-NF-02
@@ -252,7 +267,8 @@ def main() -> None:
         "",
         "## CT-NF-03 — Ressources du processus serveur pendant la charge",
         "",
-        f"- Mesures : {len(mesures)} (une par seconde) — détail dans `nf03_ressources.csv`.",
+        f"- Mesures : {len(mesures)} (une par seconde, processus serveur et ses processus enfants) — détail dans "
+        "`nf03_ressources.csv`.",
         f"- Processeur : moyenne {statistics.mean(cpu):.1f} %, maximum {max(cpu):.1f} % (100 % = un cœur).",
         f"- Mémoire : {memoire[0]} Mo au début, {memoire[-1]} Mo à la fin, maximum {max(memoire)} Mo ; "
         f"moyenne du premier dixième {statistics.mean(memoire[:dixieme]):.1f} Mo, "
