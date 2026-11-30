@@ -428,7 +428,7 @@ CAS = [
     ("CT-DOS-09", "Dossiers médicaux", "RG-DOS-04, ENF-04",
      "Ne divulguer aucune donnée médicale dans les erreurs et les journaux",
      f"{PC} ; jetons « dr.diallo » et « accueil »",
-     "Dossier inexistant (999), JSON mal formé, accès refusé, consultation normale",
+     "Dossier inexistant (patient n° 13, pris en charge mais sans dossier), JSON mal formé, accès refusé, consultation normale",
      "1. Provoquer chaque cas. 2. Lire les réponses. 3. Rechercher « [FICTIF] » et les antécédents dans logs/sigh.log.",
      "Réponses sans contenu médical ni trace technique ; journal : méthode, chemin, code, durée uniquement",
      "P1", "Basé sur les risques (R02)", "A"),
@@ -611,8 +611,10 @@ CAS = [
      "Vérifier l'affichage sur quatre tailles d'écran",
      f"{PC} ; connecté « accueil »",
      "1 920 × 1 080 ; 1 366 × 768 ; 768 × 1 024 ; 390 × 844",
-     "Afficher le tableau de bord, la liste des patients et le formulaire de rendez-vous à chaque taille.",
-     "Toutes les informations et commandes visibles ou accessibles par défilement ; aucune donnée coupée",
+     "Afficher le tableau de bord, la liste des patients, une fiche patient, la liste et le formulaire de "
+     "rendez-vous à chaque taille.",
+     "Mise en page adaptée : la page ne déborde pas horizontalement de l'écran (largeur du document ≤ largeur "
+     "de l'écran ; un tableau large défile dans son propre cadre) ; informations et commandes accessibles",
      "P3", "Classes d'équivalence", "M+A"),
     ("CT-NF-07", "Fiabilité", "ENF-06",
      "Reprendre après une indisponibilité du serveur, sans perte de données",

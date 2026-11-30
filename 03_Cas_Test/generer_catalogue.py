@@ -83,12 +83,12 @@ def ecrire_markdown(donnees: list[list[str]]) -> None:
             md += ["", f"### {module_courant}"]
         md += ["", f"#### {d[0]}", "", "| Champ | Valeur |", "|---|---|"]
         md += [f"| {champ} | {str(v).replace('|', '/')} |" for champ, v in zip(CHAMPS, d, strict=True)]
-    (ICI / "catalogue_cas_de_test.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (ICI / "catalogue_cas_de_test.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
 
 
 def exigences_identifiees() -> dict[str, str]:
     """Identifiant -> libellé, lus dans les tableaux de l'analyse des exigences."""
-    texte = EXIGENCES.read_text(encoding="utf-8")
+    texte = EXIGENCES.read_text(encoding="utf-8", newline="\n")
     return {
         m.group(1): (parties[1] if len(parties := m.group(2).split(" | ")) > 2 else parties[0]).strip()
         for m in re.finditer(r"^\| ((?:EF|RG|ENF)-[A-Z]*-?\d+) \| (.+?) \|\s*$", texte, re.M)
@@ -124,7 +124,7 @@ def ecrire_tracabilite(donnees: list[list[str]]) -> float:
             for e, libelle in identifiees.items()
         ],
     ]
-    (ICI / "matrice_tracabilite.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (ICI / "matrice_tracabilite.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
     return tc
 
 

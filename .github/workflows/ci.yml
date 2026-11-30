@@ -1,0 +1,79 @@
+# Intégration continue (ENF-09, CT-NF-12) : analyse statique, tests d'API et tests d'interface à chaque modification.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    name: Analyse statique (Ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: ruff format --check .
+
+  tests-api:
+    name: Tests API, règles métier et non fonctionnels
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pytest avec couverture de code
+        run: >
+          pytest 06_Tests_Automatises/api
+          --cov=app --cov-report=term --cov-report=html:couverture
+          --junitxml=rapport-api.xml --resultats=resultats-api.csv
+      - name: Conserver les rapports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-api
+          path: |
+            rapport-api.xml
+            resultats-api.csv
+            couverture/
+
+  tests-ui:
+    name: Tests d'interface (${{ matrix.navigateur }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        navigateur: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps ${{ matrix.navigateur }}
+      - name: Pytest + Playwright
+        run: >
+          pytest 06_Tests_Automatises/ui --browser ${{ matrix.navigateur }}
+          --junitxml=rapport-ui-${{ matrix.navigateur }}.xml --resultats=resultats-ui-${{ matrix.navigateur }}.csv
+      - name: Conserver les rapports et les captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-ui-${{ matrix.navigateur }}
+          path: |
+            rapport-ui-${{ matrix.navigateur }}.xml
+            resultats-ui-${{ matrix.navigateur }}.csv
+            05_Execution_Preuves/captures/

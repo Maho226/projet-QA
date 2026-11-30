@@ -33,3 +33,7 @@ uvicorn app.main:app --reload                          # http://127.0.0.1:8000
 ```
 
 Documentation interactive de l'API : http://127.0.0.1:8000/docs. Comptes de démonstration : `04_Jeux_Donnees/README.md`.
+
+## Tests
+
+Les tests automatisés (`06_Tests_Automatises`) se lancent avec `pytest` ; la procédure complète de la campagne et l'enregistrement des preuves sont décrits dans `05_Execution_Preuves/README.md`. L'intégration continue (`.github/workflows/ci.yml`) rejoue l'analyse Ruff, les tests d'API avec couverture de code et les tests d'interface (Chromium, Firefox, WebKit) à chaque `git push`.

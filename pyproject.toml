@@ -1,7 +1,11 @@
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = [".", "06_Tests_Automatises"]
 testpaths = ["06_Tests_Automatises"]
+# identifiants de tests lisibles avec accents (ex. [archivé]) dans les rapports et le CSV des résultats
+disable_test_id_escaping_and_forfeit_all_rights_to_community_support = true
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]
 markers = [
+    "cas(id): identifiant du cas de test du catalogue (03_Cas_Test)",
     "ui: tests d'interface pilotés par Playwright",
     "perf: tests de performance (lancement manuel)",
 ]
@@ -12,6 +16,9 @@ target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "outils"]
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["fastapi.Depends", "app.securite.exiger_roles"]

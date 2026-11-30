@@ -1089,7 +1089,7 @@
 | Exigence associée | RG-DOS-04, ENF-04 |
 | Objectif | Ne divulguer aucune donnée médicale dans les erreurs et les journaux |
 | Préconditions | PC ; jetons « dr.diallo » et « accueil » |
-| Données de test | Dossier inexistant (999), JSON mal formé, accès refusé, consultation normale |
+| Données de test | Dossier inexistant (patient n° 13, pris en charge mais sans dossier), JSON mal formé, accès refusé, consultation normale |
 | Étapes | 1. Provoquer chaque cas. 2. Lire les réponses. 3. Rechercher « [FICTIF] » et les antécédents dans logs/sigh.log. |
 | Résultat attendu | Réponses sans contenu médical ni trace technique ; journal : méthode, chemin, code, durée uniquement |
 | Priorité | P1 |
@@ -1523,8 +1523,8 @@
 | Objectif | Vérifier l'affichage sur quatre tailles d'écran |
 | Préconditions | PC ; connecté « accueil » |
 | Données de test | 1 920 × 1 080 ; 1 366 × 768 ; 768 × 1 024 ; 390 × 844 |
-| Étapes | Afficher le tableau de bord, la liste des patients et le formulaire de rendez-vous à chaque taille. |
-| Résultat attendu | Toutes les informations et commandes visibles ou accessibles par défilement ; aucune donnée coupée |
+| Étapes | Afficher le tableau de bord, la liste des patients, une fiche patient, la liste et le formulaire de rendez-vous à chaque taille. |
+| Résultat attendu | Mise en page adaptée : la page ne déborde pas horizontalement de l'écran (largeur du document ≤ largeur de l'écran ; un tableau large défile dans son propre cadre) ; informations et commandes accessibles |
 | Priorité | P3 |
 | Technique | Classes d'équivalence |
 | Mode | M+A |
