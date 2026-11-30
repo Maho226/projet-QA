@@ -89,33 +89,24 @@ def test_deconnexion_et_retour_arriere(page, se_connecter, adresse, capture):
 
 
 @cas("CT-AUT-06")
-def test_cookie_protege(page, adresse, context):
-    """Attributs du cookie tels qu'envoyés par le serveur, puis effet HttpOnly vérifié dans la page.
+def test_cookie_protege(page, adresse, context, se_connecter):
+    """1. Attributs du cookie tels qu'envoyés par le serveur ; 2. effet HttpOnly dans le navigateur.
 
-    WebKit (Playwright) ne fournit ni l'en-tête Set-Cookie dans ses réponses, ni SameSite dans son magasin de
-    cookies sous Windows : la réponse de connexion est donc relayée par Playwright (route.fetch), qui lit
-    l'en-tête avant de le transmettre tel quel au navigateur.
+    L'en-tête Set-Cookie est lu par le client HTTP de Playwright (page.request), identique pour tous les moteurs :
+    WebKit ne fournit pas cet en-tête dans ses réponses et, sous Windows, ne renvoie pas SameSite dans son magasin.
     """
-    entetes = []
-
-    def relayer(route):
-        reponse = route.fetch(max_redirects=0)
-        entetes.extend(h["value"] for h in reponse.headers_array if h["name"].lower() == "set-cookie")
-        route.fulfill(response=reponse)
-
-    page.route(
-        lambda url: url.endswith("/connexion"),
-        lambda route: relayer(route) if route.request.method == "POST" else route.continue_(),
+    r = page.request.post(
+        f"{adresse}/connexion",
+        form={"identifiant": "accueil", "mot_de_passe": MOTS_DE_PASSE["accueil"]},
+        max_redirects=0,
     )
-    page.goto(f"{adresse}/connexion")
-    page.get_by_test_id("identifiant").fill("accueil")
-    page.get_by_test_id("mot-de-passe").fill(MOTS_DE_PASSE["accueil"])
-    page.get_by_test_id("se-connecter").click()
-    page.wait_for_url(re.compile(r"/tableau-de-bord$"))
-    assert len(entetes) == 1 and entetes[0].startswith("sigh_session=")
+    entetes = [h["value"] for h in r.headers_array if h["name"].lower() == "set-cookie"]
+    assert r.status == 303 and len(entetes) == 1 and entetes[0].startswith("sigh_session=")
     attributs = {a.strip().split("=")[0].lower(): a.strip() for a in entetes[0].split(";")[1:]}
     assert "httponly" in attributs and attributs["samesite"].lower() == "samesite=lax"
     assert attributs["max-age"] == "Max-Age=1800"
+    context.clear_cookies()
+    se_connecter("accueil")
     assert any(c["name"] == "sigh_session" and c["httpOnly"] for c in context.cookies())
     assert "sigh_session" not in page.evaluate("document.cookie")
 
