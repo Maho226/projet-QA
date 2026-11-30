@@ -9,7 +9,7 @@ import pytest
 from playwright.sync_api import Error as ErreurPlaywright
 from playwright.sync_api import expect
 
-from outils import jour
+from outils import MOTS_DE_PASSE, jour
 
 pytestmark = pytest.mark.ui
 cas = pytest.mark.cas
@@ -89,10 +89,24 @@ def test_deconnexion_et_retour_arriere(page, se_connecter, adresse, capture):
 
 
 @cas("CT-AUT-06")
-def test_cookie_protege(page, se_connecter, context):
-    se_connecter("accueil")
-    cookie = next(c for c in context.cookies() if c["name"] == "sigh_session")
-    assert cookie["httpOnly"] is True and cookie["sameSite"] == "Lax"
+def test_cookie_protege(page, adresse, context):
+    """Attributs lus dans l'en-tête Set-Cookie reçu par le navigateur, puis effet HttpOnly vérifié côté page.
+
+    Le magasin de cookies (context.cookies()) n'est pas utilisé pour SameSite : la version Windows de WebKit
+    fournie par Playwright y renvoie « None » même lorsque le serveur envoie SameSite=lax.
+    """
+    page.goto(f"{adresse}/connexion")
+    page.get_by_test_id("identifiant").fill("accueil")
+    page.get_by_test_id("mot-de-passe").fill(MOTS_DE_PASSE["accueil"])
+    with page.expect_response(lambda r: r.url.endswith("/connexion") and r.request.method == "POST") as reponse:
+        page.get_by_test_id("se-connecter").click()
+    entete = reponse.value.header_value("set-cookie") or ""
+    assert entete.startswith("sigh_session=")
+    attributs = {a.strip().split("=")[0].lower(): a.strip() for a in entete.split(";")[1:]}
+    assert "httponly" in attributs and attributs["samesite"].lower() == "samesite=lax"
+    assert attributs["max-age"] == "Max-Age=1800"
+    page.wait_for_url(re.compile(r"/tableau-de-bord$"))
+    assert any(c["name"] == "sigh_session" and c["httpOnly"] for c in context.cookies())
     assert "sigh_session" not in page.evaluate("document.cookie")
 
 

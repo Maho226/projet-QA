@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="16" skipped="0" tests="174" time="14.376" timestamp="2026-11-30T15:11:05.430792+01:00" hostname="LAP-KABORE"><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_connexion_quatre_profils[admin-administrateur]" time="0.393" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_connexion_quatre_profils[dr.diallo-medecin]" time="0.078" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_connexion_quatre_profils[accueil-accueil]" time="0.061" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_connexion_quatre_profils[responsable-responsable]" time="0.048" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_message_echec_identique" time="0.246" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_verrouillage" time="0.405" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_deconnexion_invalide_le_jeton" time="0.062"><failure message="AssertionError: jeton encore accepté après déconnexion : 200&#10;assert 200 == 401&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903B83350&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903CDF7F0&gt;
+
+    @cas("CT-AUT-04")
+    def test_deconnexion_invalide_le_jeton(client, connecter):
+        entetes = connecter("accueil")
+        assert client.get("/api/patients", headers=entetes).status_code == 200
+        assert client.post("/api/auth/deconnexion", headers=entetes).status_code == 204
+        r = client.get("/api/patients", headers=entetes)
+&gt;       assert r.status_code == 401, f"jeton encore accepté après déconnexion : {r.status_code}"
+E       AssertionError: jeton encore accepté après déconnexion : 200
+E       assert 200 == 401
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_authentification.py:65: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_expiration_session" time="0.092" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_cookie_et_jeton" time="0.082" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_changement_mot_de_passe" time="0.494" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_reinitialisation" time="0.448" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_mots_de_passe_haches" time="0.008" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_api_sans_authentification[/api/patients]" time="0.019" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_api_sans_authentification[/api/dossiers/1]" time="0.017" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_api_sans_authentification[/api/tableau-de-bord]" time="0.019" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_pages_sans_authentification[/tableau-de-bord]" time="0.022" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_pages_sans_authentification[/patients]" time="0.016" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_pages_sans_authentification[/rendez-vous]" time="0.015" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/patients admin]" time="0.119" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/patients dr.diallo]" time="0.048" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/patients accueil]" time="0.048" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/patients responsable]" time="0.051" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/patients admin]" time="0.062" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/patients dr.diallo]" time="0.060" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/patients accueil]" time="0.064" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/patients responsable]" time="0.061" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/medecins admin]" time="0.051" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/medecins dr.diallo]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/medecins accueil]" time="0.056" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/medecins responsable]" time="0.047" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/medecins admin]" time="0.055" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/medecins dr.diallo]" time="0.047" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/medecins accueil]" time="0.050" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/medecins responsable]" time="0.049" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/rendez-vous admin]" time="0.054" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/rendez-vous dr.diallo]" time="0.049" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/rendez-vous accueil]" time="0.052" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/rendez-vous responsable]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/rendez-vous admin]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/rendez-vous dr.diallo]" time="0.050" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/rendez-vous accueil]" time="0.056" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/rendez-vous responsable]" time="0.057" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/dossiers/1 admin]" time="0.060"><failure message="assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903D3C9E0&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903DFE560&gt;
+requete = ('GET', '/api/dossiers/1', None), profil = 'admin', attendu = 403
+
+    @cas("CT-AUT-11")
+    @pytest.mark.parametrize(
+        "requete, profil, attendu",
+        [(req, p, codes[i]) for req, codes in MATRICE for i, p in enumerate(PROFILS)],
+        ids=[f"{req[0]} {req[1]} {p}" for req, _ in MATRICE for p in PROFILS],
+    )
+    def test_matrice_des_droits(client, connecter, requete, profil, attendu):
+        methode, url, corps = requete
+        r = client.request(methode, url, json=corps, headers=connecter(profil))
+&gt;       assert r.status_code == attendu
+E       assert 200 == 403
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_authentification.py:206: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/dossiers/1 dr.diallo]" time="0.056" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/dossiers/1 accueil]" time="0.059"><failure message="assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903D3C380&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903DFEB90&gt;
+requete = ('GET', '/api/dossiers/1', None), profil = 'accueil', attendu = 403
+
+    @cas("CT-AUT-11")
+    @pytest.mark.parametrize(
+        "requete, profil, attendu",
+        [(req, p, codes[i]) for req, codes in MATRICE for i, p in enumerate(PROFILS)],
+        ids=[f"{req[0]} {req[1]} {p}" for req, _ in MATRICE for p in PROFILS],
+    )
+    def test_matrice_des_droits(client, connecter, requete, profil, attendu):
+        methode, url, corps = requete
+        r = client.request(methode, url, json=corps, headers=connecter(profil))
+&gt;       assert r.status_code == attendu
+E       assert 200 == 403
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_authentification.py:206: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/dossiers/1 responsable]" time="0.056"><failure message="assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903D3D260&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903DFD900&gt;
+requete = ('GET', '/api/dossiers/1', None), profil = 'responsable', attendu = 403
+
+    @cas("CT-AUT-11")
+    @pytest.mark.parametrize(
+        "requete, profil, attendu",
+        [(req, p, codes[i]) for req, codes in MATRICE for i, p in enumerate(PROFILS)],
+        ids=[f"{req[0]} {req[1]} {p}" for req, _ in MATRICE for p in PROFILS],
+    )
+    def test_matrice_des_droits(client, connecter, requete, profil, attendu):
+        methode, url, corps = requete
+        r = client.request(methode, url, json=corps, headers=connecter(profil))
+&gt;       assert r.status_code == attendu
+E       assert 200 == 403
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_authentification.py:206: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/dossiers/3 admin]" time="0.090"><failure message="assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903D3EBE0&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903DFC5C0&gt;
+requete = ('GET', '/api/dossiers/3', None), profil = 'admin', attendu = 403
+
+    @cas("CT-AUT-11")
+    @pytest.mark.parametrize(
+        "requete, profil, attendu",
+        [(req, p, codes[i]) for req, codes in MATRICE for i, p in enumerate(PROFILS)],
+        ids=[f"{req[0]} {req[1]} {p}" for req, _ in MATRICE for p in PROFILS],
+    )
+    def test_matrice_des_droits(client, connecter, requete, profil, attendu):
+        methode, url, corps = requete
+        r = client.request(methode, url, json=corps, headers=connecter(profil))
+&gt;       assert r.status_code == attendu
+E       assert 200 == 403
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_authentification.py:206: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/dossiers/3 dr.diallo]" time="0.058" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/dossiers/3 accueil]" time="0.052"><failure message="assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903D3E7A0&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903DD5DD0&gt;
+requete = ('GET', '/api/dossiers/3', None), profil = 'accueil', attendu = 403
+
+    @cas("CT-AUT-11")
+    @pytest.mark.parametrize(
+        "requete, profil, attendu",
+        [(req, p, codes[i]) for req, codes in MATRICE for i, p in enumerate(PROFILS)],
+        ids=[f"{req[0]} {req[1]} {p}" for req, _ in MATRICE for p in PROFILS],
+    )
+    def test_matrice_des_droits(client, connecter, requete, profil, attendu):
+        methode, url, corps = requete
+        r = client.request(methode, url, json=corps, headers=connecter(profil))
+&gt;       assert r.status_code == attendu
+E       assert 200 == 403
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_authentification.py:206: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/dossiers/3 responsable]" time="0.060"><failure message="assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903D3FDF0&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903DD4510&gt;
+requete = ('GET', '/api/dossiers/3', None), profil = 'responsable', attendu = 403
+
+    @cas("CT-AUT-11")
+    @pytest.mark.parametrize(
+        "requete, profil, attendu",
+        [(req, p, codes[i]) for req, codes in MATRICE for i, p in enumerate(PROFILS)],
+        ids=[f"{req[0]} {req[1]} {p}" for req, _ in MATRICE for p in PROFILS],
+    )
+    def test_matrice_des_droits(client, connecter, requete, profil, attendu):
+        methode, url, corps = requete
+        r = client.request(methode, url, json=corps, headers=connecter(profil))
+&gt;       assert r.status_code == attendu
+E       assert 200 == 403
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_authentification.py:206: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/audit admin]" time="0.048" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/audit dr.diallo]" time="0.052" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/audit accueil]" time="0.054" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/audit responsable]" time="0.054" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/hospitalisations admin]" time="0.058" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/hospitalisations dr.diallo]" time="0.049" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/hospitalisations accueil]" time="0.055" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/hospitalisations responsable]" time="0.047" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/hospitalisations admin]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/hospitalisations dr.diallo]" time="0.055" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/hospitalisations accueil]" time="0.061" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[POST /api/hospitalisations responsable]" time="0.056" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/tableau-de-bord admin]" time="0.052" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/tableau-de-bord dr.diallo]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/tableau-de-bord accueil]" time="0.057" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_matrice_des_droits[GET /api/tableau-de-bord responsable]" time="0.057" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_injection_sql" time="0.273" /><testcase classname="06_Tests_Automatises.api.test_authentification" name="test_xss_echappe" time="0.160" /><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_creation" time="0.109" /><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_dossier_unique" time="0.050" /><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_consultation_autorisee_et_tracee" time="0.099" /><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_medecin_sans_prise_en_charge" time="0.109" /><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_profils_non_medicaux[accueil]" time="0.068"><failure message="AssertionError: dossier médical lu par le profil accueil : 200&#10;assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903E4F240&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903E73B60&gt;
+profil = 'accueil'
+
+    @cas("CT-DOS-05")
+    @pytest.mark.parametrize("profil", ["accueil", "responsable", "admin"])
+    def test_profils_non_medicaux(client, connecter, profil):
+        r = client.get("/api/dossiers/1", headers=connecter(profil))
+&gt;       assert r.status_code == 403, f"dossier médical lu par le profil {profil} : {r.status_code}"
+E       AssertionError: dossier médical lu par le profil accueil : 200
+E       assert 200 == 403
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_dossiers.py:66: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_profils_non_medicaux[responsable]" time="0.063"><failure message="AssertionError: dossier médical lu par le profil responsable : 200&#10;assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903E4D7B0&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903E710C0&gt;
+profil = 'responsable'
+
+    @cas("CT-DOS-05")
+    @pytest.mark.parametrize("profil", ["accueil", "responsable", "admin"])
+    def test_profils_non_medicaux(client, connecter, profil):
+        r = client.get("/api/dossiers/1", headers=connecter(profil))
+&gt;       assert r.status_code == 403, f"dossier médical lu par le profil {profil} : {r.status_code}"
+E       AssertionError: dossier médical lu par le profil responsable : 200
+E       assert 200 == 403
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_dossiers.py:66: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_profils_non_medicaux[admin]" time="0.063"><failure message="AssertionError: dossier médical lu par le profil admin : 200&#10;assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903E4FCE0&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903E71A60&gt;
+profil = 'admin'
+
+    @cas("CT-DOS-05")
+    @pytest.mark.parametrize("profil", ["accueil", "responsable", "admin"])
+    def test_profils_non_medicaux(client, connecter, profil):
+        r = client.get("/api/dossiers/1", headers=connecter(profil))
+&gt;       assert r.status_code == 403, f"dossier médical lu par le profil {profil} : {r.status_code}"
+E       AssertionError: dossier médical lu par le profil admin : 200
+E       assert 200 == 403
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_dossiers.py:66: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_modification_versionnee" time="0.127" /><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_observation" time="0.065" /><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_historique_consultations" time="0.068" /><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_aucune_donnee_medicale_dans_erreurs_et_journaux" time="0.122" /><testcase classname="06_Tests_Automatises.api.test_dossiers" name="test_journal_audit_inalterable" time="0.060" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_admission_nominale" time="0.067" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_patient_inexistant_ou_archive[999-n'existe pas]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_patient_inexistant_ou_archive[30-archivé]" time="0.049" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_seconde_hospitalisation_en_cours" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_medecin_suspendu_ou_service_inexistant[4-10-suspendu]" time="0.050" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_medecin_suspendu_ou_service_inexistant[99-1-service n'existe pas]" time="0.055" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_admission_future" time="0.057" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_sortie_anterieure_a_admission[veille]" time="0.052" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_sortie_anterieure_a_admission[meme-jour-heure-avant]" time="0.058"><failure message="AssertionError: sortie du 2026-11-28T09:00:00 : 200&#10;assert 200 == 422&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903E4F020&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903ED0300&gt;
+sortie = '2026-11-28T09:00:00', attendu = 422
+
+    @cas("CT-HOS-06")
+    @pytest.mark.parametrize(
+        "sortie, attendu",
+        [(instant(-3, 12), 422), (instant(-2, 9), 422), (instant(-2, 10), 200)],
+        ids=["veille", "meme-jour-heure-avant", "egale-admission"],
+    )
+    def test_sortie_anterieure_a_admission(client, connecter, sortie, attendu):
+        r = client.post("/api/hospitalisations/8/sortie", json={"sortie": sortie}, headers=connecter("accueil"))
+&gt;       assert r.status_code == attendu, f"sortie du {sortie} : {r.status_code}"
+E       AssertionError: sortie du 2026-11-28T09:00:00 : 200
+E       assert 200 == 422
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+06_Tests_Automatises\api\test_hospitalisations.py:66: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_sortie_anterieure_a_admission[egale-admission]" time="0.066" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_sortie_nominale" time="0.156" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_sejour_termine" time="0.054" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_reaffectation_et_consultation" time="0.073" /><testcase classname="06_Tests_Automatises.api.test_hospitalisations" name="test_droits" time="0.102" /><testcase classname="06_Tests_Automatises.api.test_medecins" name="test_creation_nominale" time="0.057" /><testcase classname="06_Tests_Automatises.api.test_medecins" name="test_unicite[numero_professionnel-ORD-SN-1001]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_medecins" name="test_unicite[email-a.diallo@sigh-demo.test]" time="0.050" /><testcase classname="06_Tests_Automatises.api.test_medecins" name="test_specialite_inexistante_ou_champ_manquant" time="0.059" /><testcase classname="06_Tests_Automatises.api.test_medecins" name="test_modification_et_reaffectation" time="0.067" /><testcase classname="06_Tests_Automatises.api.test_medecins" name="test_liste_par_specialite" time="0.052" /><testcase classname="06_Tests_Automatises.api.test_medecins" name="test_suspension_et_reactivation" time="0.120" /><testcase classname="06_Tests_Automatises.api.test_medecins" name="test_disponibilites" time="0.066" /><testcase classname="06_Tests_Automatises.api.test_medecins" name="test_droits" time="0.093" /><testcase classname="06_Tests_Automatises.api.test_non_fonctionnel" name="test_transaction_interrompue_sans_incoherence" time="0.056" /><testcase classname="06_Tests_Automatises.api.test_non_fonctionnel" name="test_erreur_interne_masquee" time="0.058" /><testcase classname="06_Tests_Automatises.api.test_non_fonctionnel" name="test_donnees_fictives_et_reproductibles" time="0.564" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_creation_nominale" time="0.080" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_champ_obligatoire_ou_hors_domaine[nom-vide]" time="0.049" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_champ_obligatoire_ou_hors_domaine[contact-vide]" time="0.048" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_champ_obligatoire_ou_hors_domaine[sexe-absent]" time="0.051" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_champ_obligatoire_ou_hors_domaine[sexe-hors-domaine]" time="0.057" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_format_telephone[771234567-201]" time="0.056" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_format_telephone[+221771234567-201]" time="0.060" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_format_telephone[33 812 34 56-201]" time="0.059" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_format_telephone[12345-422]" time="0.054" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_format_telephone[871234567-422]" time="0.065" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_format_telephone[7712345678-422]" time="0.062" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_format_telephone[abc-422]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_limites_date_naissance[J]" time="0.058" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_limites_date_naissance[J+1]" time="0.054" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_limites_date_naissance[J-120ans]" time="0.055" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_limites_date_naissance[J-120ans-1j]" time="0.047" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_email_facultatif_controle[email0-201]" time="0.058" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_email_facultatif_controle[fatou@-422]" time="0.050" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_email_facultatif_controle[fatou@exemple.test-201]" time="0.054" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_doublon_exact" time="0.050" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_doublon_casse_accents[casse]" time="0.054"><failure message="AssertionError: doublon accepté : 201&#10;assert 201 == 409&#10; +  where 201 = &lt;Response [201 Created]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903F04D10&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903FB8F60&gt;
+nom = 'DIOP', prenom = 'astou', naissance = '2002-11-11'
+
+    @cas("CT-PAT-07")
+    @pytest.mark.parametrize(
+        "nom, prenom, naissance",
+        [("DIOP", "astou", "2002-11-11"), ("Toure", "Abdoulaye", "1948-05-11")],
+        ids=["casse", "accents"],
+    )
+    def test_doublon_casse_accents(client, connecter, nom, prenom, naissance):
+        corps = nouveau_patient(nom=nom, prenom=prenom, date_naissance=naissance)
+        r = client.post("/api/patients", json=corps, headers=connecter("accueil"))
+&gt;       assert r.status_code == 409, f"doublon accepté : {r.status_code}"
+E       AssertionError: doublon accepté : 201
+E       assert 201 == 409
+E        +  where 201 = &lt;Response [201 Created]&gt;.status_code
+
+06_Tests_Automatises\api\test_patients.py:103: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_patients" name="test_doublon_casse_accents[accents]" time="0.055"><failure message="AssertionError: doublon accepté : 201&#10;assert 201 == 409&#10; +  where 201 = &lt;Response [201 Created]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903F07570&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x0000026903FBAAE0&gt;
+nom = 'Toure', prenom = 'Abdoulaye', naissance = '1948-05-11'
+
+    @cas("CT-PAT-07")
+    @pytest.mark.parametrize(
+        "nom, prenom, naissance",
+        [("DIOP", "astou", "2002-11-11"), ("Toure", "Abdoulaye", "1948-05-11")],
+        ids=["casse", "accents"],
+    )
+    def test_doublon_casse_accents(client, connecter, nom, prenom, naissance):
+        corps = nouveau_patient(nom=nom, prenom=prenom, date_naissance=naissance)
+        r = client.post("/api/patients", json=corps, headers=connecter("accueil"))
+&gt;       assert r.status_code == 409, f"doublon accepté : {r.status_code}"
+E       AssertionError: doublon accepté : 201
+E       assert 201 == 409
+E        +  where 201 = &lt;Response [201 Created]&gt;.status_code
+
+06_Tests_Automatises\api\test_patients.py:103: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_patients" name="test_modification_sans_alterer_identifiant" time="0.147" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_recherche[diop-attendu0-True]" time="0.063" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_recherche[DIOP-attendu1-True]" time="0.061" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_recherche[14-attendu2-False]" time="0.055" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_recherche[7671-attendu3-True]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_recherche[toure-attendu4-True]" time="0.060" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_archivage" time="0.069" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_suppression" time="0.114" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_fiche_et_historique" time="0.055" /><testcase classname="06_Tests_Automatises.api.test_patients" name="test_acces_non_autorise" time="0.084" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_planification_nominale" time="0.060" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_patient_inexistant_ou_archive[999-n'existe pas]" time="0.055" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_patient_inexistant_ou_archive[29-archivé]" time="0.051" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_medecin_suspendu" time="0.048" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_date_passee_ou_invalide[veille]" time="0.047" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_date_passee_ou_invalide[date-invalide]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_date_passee_ou_invalide[aujourdhui-7h]" time="0.054" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_limites_horaires[8-0-201]" time="0.065" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_limites_horaires[7-45-422]" time="0.065" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_limites_horaires[17-30-201]" time="0.064" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_limites_horaires[17-45-422]" time="0.055" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_limites_duree[14-9-422]" time="0.055" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_limites_duree[15-9-201]" time="0.067" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_limites_duree[120-13-201]" time="0.064" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_limites_duree[121-9-422]" time="0.078" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_chevauchement_commence_pendant[meme-debut]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_chevauchement_commence_pendant[commence-pendant]" time="0.051" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_chevauchement_commence_avant[commence-avant-finit-pendant]" time="0.074"><failure message="AssertionError: chevauchement accepté : 201&#10;assert 201 == 409&#10; +  where 201 = &lt;Response [201 Created]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x00000269040098C0&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x000002690405CE00&gt;
+sql = &lt;function sql.&lt;locals&gt;._sql at 0x000002690405DD20&gt;, heure = 9, minute = 45, duree = 30
+
+    @cas("CT-RDV-08")
+    @pytest.mark.parametrize(
+        "heure, minute, duree", [(9, 45, 30), (9, 30, 120)], ids=["commence-avant-finit-pendant", "englobe"]
+    )
+    def test_chevauchement_commence_avant(client, connecter, sql, heure, minute, duree):
+        avant = sql("SELECT COUNT(*) AS n FROM rendez_vous")[0]["n"]
+        r = client.post("/api/rendez-vous", json=rdv(2, 1, instant(1, heure, minute), duree), headers=connecter("accueil"))
+&gt;       assert r.status_code == 409, f"chevauchement accepté : {r.status_code}"
+E       AssertionError: chevauchement accepté : 201
+E       assert 201 == 409
+E        +  where 201 = &lt;Response [201 Created]&gt;.status_code
+
+06_Tests_Automatises\api\test_rendez_vous.py:94: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_chevauchement_commence_avant[englobe]" time="0.058"><failure message="AssertionError: chevauchement accepté : 201&#10;assert 201 == 409&#10; +  where 201 = &lt;Response [201 Created]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000026903F07CE0&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x000002690405E8D0&gt;
+sql = &lt;function sql.&lt;locals&gt;._sql at 0x000002690405D900&gt;, heure = 9, minute = 30, duree = 120
+
+    @cas("CT-RDV-08")
+    @pytest.mark.parametrize(
+        "heure, minute, duree", [(9, 45, 30), (9, 30, 120)], ids=["commence-avant-finit-pendant", "englobe"]
+    )
+    def test_chevauchement_commence_avant(client, connecter, sql, heure, minute, duree):
+        avant = sql("SELECT COUNT(*) AS n FROM rendez_vous")[0]["n"]
+        r = client.post("/api/rendez-vous", json=rdv(2, 1, instant(1, heure, minute), duree), headers=connecter("accueil"))
+&gt;       assert r.status_code == 409, f"chevauchement accepté : {r.status_code}"
+E       AssertionError: chevauchement accepté : 201
+E       assert 201 == 409
+E        +  where 201 = &lt;Response [201 Created]&gt;.status_code
+
+06_Tests_Automatises\api\test_rendez_vous.py:94: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_consecutif_ou_autre_medecin[consecutif]" time="0.063" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_consecutif_ou_autre_medecin[autre-medecin]" time="0.065" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_modification_et_report" time="0.085" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_annulation_libere_le_creneau" time="0.082" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_consultation_par_patient_et_medecin" time="0.094" /><testcase classname="06_Tests_Automatises.api.test_rendez_vous" name="test_droits" time="0.088" /><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_total_patients" time="0.096" /><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_medecins_actifs" time="0.099" /><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_rendez_vous_du_jour_sans_annules" time="0.047"><failure message="AssertionError: indicateur 4, base 3&#10;assert 4 == 3">client = &lt;starlette.testclient.TestClient object at 0x0000026904008490&gt;, connecter = &lt;function connecter.&lt;locals&gt;._connecter at 0x00000269040BA350&gt;
+sql = &lt;function sql.&lt;locals&gt;._sql at 0x00000269040B9E80&gt;
+
+    @cas("CT-TDB-03")
+    def test_rendez_vous_du_jour_sans_annules(client, connecter, sql):
+        attendu = sql("SELECT COUNT(*) AS n FROM rendez_vous WHERE date(debut) = ? AND statut != 'annule'", J.isoformat())[
+            0
+        ]["n"]
+        assert attendu == 3
+        obtenu = indicateurs(client, connecter)["rendez_vous_du_jour"]
+&gt;       assert obtenu == attendu, f"indicateur {obtenu}, base {attendu}"
+E       AssertionError: indicateur 4, base 3
+E       assert 4 == 3
+
+06_Tests_Automatises\api\test_tableau_de_bord.py:56: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_hospitalisations_en_cours_apres_sortie" time="0.095" /><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_consultations_par_specialite" time="0.058" /><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_filtre_periode" time="0.101" /><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_indicateurs_par_profil[admin-cles0]" time="0.053" /><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_indicateurs_par_profil[responsable-cles1]" time="0.073" /><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_indicateurs_par_profil[accueil-cles2]" time="0.062" /><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_indicateurs_par_profil[dr.diallo-cles3]" time="0.050" /><testcase classname="06_Tests_Automatises.api.test_tableau_de_bord" name="test_responsable_donnees_agregees" time="0.094" /></testsuite></testsuites>

@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="70" time="116.936" timestamp="2026-11-30T15:29:02.695188+01:00" hostname="LAP-KABORE"><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_connexion_quatre_profils[chromium-admin]" time="1.773" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_connexion_quatre_profils[chromium-dr.diallo]" time="0.398" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_connexion_quatre_profils[chromium-accueil]" time="0.291" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_connexion_quatre_profils[chromium-responsable]" time="0.317" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_message_echec_identique[chromium-identifiant-existant]" time="0.300" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_message_echec_identique[chromium-identifiant-inconnu]" time="0.454" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_deconnexion_et_retour_arriere[chromium]" time="0.484" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_cookie_protege[chromium]" time="0.270" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_acces_sans_authentification[chromium-/tableau-de-bord]" time="0.142" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_acces_sans_authentification[chromium-/patients]" time="0.130" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_acces_sans_authentification[chromium-/rendez-vous]" time="0.116" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_xss_neutralise[chromium]" time="0.601" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_creation_patient[chromium]" time="0.616" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_champ_obligatoire_vide[chromium]" time="0.485" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_doublon_exact[chromium]" time="0.456" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_modification_patient[chromium]" time="0.591" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_recherche[chromium]" time="0.457" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_archivage[chromium]" time="0.534" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_fiche_et_historique[chromium]" time="0.363" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_responsable_sans_acces_patients[chromium]" time="0.332" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_planification[chromium]" time="0.508" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_chevauchement_commence_avant[chromium]" time="5.661"><failure message="AssertionError: Locator expected to contain text 'Le médecin a déjà un rendez-vous sur ce créneau.'&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_contain_text&quot; get_by_test_id(&quot;erreurs&quot;) with timeout 5000ms&#10;  - waiting for get_by_test_id(&quot;erreurs&quot;)&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - link &quot;SIGH-Démo&quot;:&#10;    - /url: /&#10;  - navigation &quot;Menu principal&quot;:&#10;    - link &quot;Tableau de bord&quot;:&#10;      - /url: /tableau-de-bord&#10;    - link &quot;Patients&quot;:&#10;      - /url: /patients&#10;[+73 more lines; full report in element text]">page = &lt;Page url='http://127.0.0.1:62912/rendez-vous?jour=2026-12-01&amp;message=cree'&gt;
+se_connecter = &lt;function se_connecter.&lt;locals&gt;._se_connecter at 0x000002A855C18EB0&gt;, adresse = 'http://127.0.0.1:62912'
+capture = &lt;function capture.&lt;locals&gt;._capture at 0x000002A855C19170&gt;
+
+    @cas("CT-RDV-08")
+    def test_chevauchement_commence_avant(page, se_connecter, adresse, capture):
+        se_connecter("accueil")
+        planifier(page, adresse, 2, 1, jour(1).isoformat(), "09:45")
+        capture("CT-RDV-08_resultat_09h45")
+&gt;       expect(page.get_by_test_id("erreurs")).to_contain_text("Le médecin a déjà un rendez-vous sur ce créneau.")
+E       AssertionError: Locator expected to contain text 'Le médecin a déjà un rendez-vous sur ce créneau.'
+E       Actual value: None
+E       Error: element(s) not found 
+E       Call log:
+E         - Expect "to_contain_text" get_by_test_id("erreurs") with timeout 5000ms
+E         - waiting for get_by_test_id("erreurs")
+E       
+E       Aria snapshot:
+E       - banner:
+E         - link "SIGH-Démo":
+E           - /url: /
+E         - navigation "Menu principal":
+E           - link "Tableau de bord":
+E             - /url: /tableau-de-bord
+E           - link "Patients":
+E             - /url: /patients
+E           - link "Rendez-vous":
+E             - /url: /rendez-vous
+E         - text: accueil · Agent d'accueil
+E         - button "Se déconnecter"
+E       - main:
+E         - heading "Rendez-vous" [level=1]
+E         - link "Nouveau rendez-vous":
+E           - /url: /rendez-vous/nouveau
+E         - status: Rendez-vous planifié.
+E         - text: Jour
+E         - textbox "Jour": 2026-12-01
+E         - button "Afficher"
+E         - table:
+E           - rowgroup:
+E             - row "N° Début Fin Patient Médecin Motif Statut Actions":
+E               - columnheader "N°"
+E               - columnheader "Début"
+E               - columnheader "Fin"
+E               - columnheader "Patient"
+E               - columnheader "Médecin"
+E               - columnheader "Motif"
+E               - columnheader "Statut"
+E               - columnheader "Actions"
+E           - rowgroup:
+E             - row "21 2026-12-01 09:45:00 10:15 Sy Ibrahima Diallo Aïssatou planifie Reporter Annuler":
+E               - cell "21"
+E               - cell "2026-12-01 09:45:00"
+E               - cell "10:15"
+E               - cell "Sy Ibrahima"
+E               - cell "Diallo Aïssatou"
+E               - cell
+E               - cell "planifie"
+E               - cell "Reporter Annuler":
+E                 - link "Reporter":
+E                   - /url: /rendez-vous/21/reporter
+E                 - button "Annuler"
+E             - row "13 2026-12-01 10:00:00 10:30 Mendy Pape Diallo Aïssatou Créneau de référence (chevauchement) planifie Reporter Annuler":
+E               - cell "13"
+E               - cell "2026-12-01 10:00:00"
+E               - cell "10:30"
+E               - cell "Mendy Pape"
+E               - cell "Diallo Aïssatou"
+E               - cell "Créneau de référence (chevauchement)"
+E               - cell "planifie"
+E               - cell "Reporter Annuler":
+E                 - link "Reporter":
+E                   - /url: /rendez-vous/13/reporter
+E                 - button "Annuler"
+E             - row "14 2026-12-01 10:30:00 11:00 Diop Astou Diallo Aïssatou Créneau consécutif planifie Reporter Annuler":
+E               - cell "14"
+E               - cell "2026-12-01 10:30:00"
+E               - cell "11:00"
+E               - cell "Diop Astou"
+E               - cell "Diallo Aïssatou"
+E               - cell "Créneau consécutif"
+E               - cell "planifie"
+E               - cell "Reporter Annuler":
+E                 - link "Reporter":
+E                   - /url: /rendez-vous/14/reporter
+E                 - button "Annuler"
+E             - row "15 2026-12-01 14:00:00 14:45 Kane Ibrahima Sarr Mamadou Consultation planifie Reporter Annuler":
+E               - cell "15"
+E               - cell "2026-12-01 14:00:00"
+E               - cell "14:45"
+E               - cell "Kane Ibrahima"
+E               - cell "Sarr Mamadou"
+E               - cell "Consultation"
+E               - cell "planifie"
+E               - cell "Reporter Annuler":
+E                 - link "Reporter":
+E                   - /url: /rendez-vous/15/reporter
+E                 - button "Annuler"
+E       - contentinfo: Environnement de démonstration — données entièrement fictives · version 1.0
+
+06_Tests_Automatises\ui\test_interface.py:234: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_report[chromium]" time="1.029" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_annulation[chromium]" time="0.982" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tableau_de_bord_responsable[chromium-total-patients]" time="0.546" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tableau_de_bord_responsable[chromium-medecins-actifs]" time="0.532" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tableau_de_bord_responsable[chromium-rdv-du-jour]" time="5.535"><failure message="AssertionError: Locator expected to contain text '3'&#10;Actual value: 4 &#10;Call log:&#10;  - Expect &quot;to_contain_text&quot; get_by_test_id(&quot;rdv-du-jour&quot;) with timeout 5000ms&#10;  - waiting for get_by_test_id(&quot;rdv-du-jour&quot;)&#10;    14 × locator resolved to &lt;span class=&quot;valeur&quot; data-testid=&quot;rdv-du-jour&quot;&gt;4&lt;/span&gt;&#10;       - unexpected value &quot;4&quot;&#10;&#10;Aria snapshot:&#10;- text: &quot;4&quot;">page = &lt;Page url='http://127.0.0.1:62912/tableau-de-bord'&gt;, se_connecter = &lt;function se_connecter.&lt;locals&gt;._se_connecter at 0x000002A855CE0670&gt;
+capture = &lt;function capture.&lt;locals&gt;._capture at 0x000002A855CE0930&gt;, testid = 'rdv-du-jour', attendu = '3'
+
+    @pytest.mark.parametrize(
+        "testid, attendu",
+        [
+            pytest.param("total-patients", "28", marks=cas("CT-TDB-01"), id="total-patients"),
+            pytest.param("medecins-actifs", "9", marks=cas("CT-TDB-02"), id="medecins-actifs"),
+            pytest.param("rdv-du-jour", "3", marks=cas("CT-TDB-03"), id="rdv-du-jour"),
+            pytest.param("statistiques", "Médecine générale3", marks=cas("CT-TDB-05"), id="statistiques"),
+        ],
+    )
+    def test_tableau_de_bord_responsable(page, se_connecter, capture, testid, attendu):
+        se_connecter("responsable")
+        capture(f"CT-TDB_tableau_de_bord_responsable_{testid}")
+&gt;       expect(page.get_by_test_id(testid)).to_contain_text(attendu)
+E       AssertionError: Locator expected to contain text '3'
+E       Actual value: 4 
+E       Call log:
+E         - Expect "to_contain_text" get_by_test_id("rdv-du-jour") with timeout 5000ms
+E         - waiting for get_by_test_id("rdv-du-jour")
+E           14 × locator resolved to &lt;span class="valeur" data-testid="rdv-du-jour"&gt;4&lt;/span&gt;
+E              - unexpected value "4"
+E       
+E       Aria snapshot:
+E       - text: "4"
+
+06_Tests_Automatises\ui\test_interface.py:281: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tableau_de_bord_responsable[chromium-statistiques]" time="0.448" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_filtre_periode_invalide[chromium]" time="0.512" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_parcours_principal[chromium]" time="0.697" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tailles_ecran[chromium-1920-1080]" time="0.792" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tailles_ecran[chromium-1366-768]" time="1.068" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tailles_ecran[chromium-768-1024]" time="0.846" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tailles_ecran[chromium-390-844]" time="0.596"><failure message="AssertionError: pages plus larges que l'écran de 390 px : {'patients': 591, 'fiche_patient': 437, 'rendez_vous': 596}&#10;assert {'patients': ...ez_vous': 596} == {}&#10;  &#10;  Left contains 3 more items:&#10;  #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33mfiche_patient#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m437#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mpatients#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m591#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mrendez_vous#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m596#x1B[39;49;00m}#x1B[90m#x1B[39;49;00m&#10;  Use -v to get more diff">page = &lt;Page url='http://127.0.0.1:62912/rendez-vous/nouveau'&gt;, se_connecter = &lt;function se_connecter.&lt;locals&gt;._se_connecter at 0x000002A855DAA2A0&gt;
+adresse = 'http://127.0.0.1:62912', capture = &lt;function capture.&lt;locals&gt;._capture at 0x000002A855DAA560&gt;, largeur = 390, hauteur = 844
+
+    @cas("CT-NF-06")
+    @pytest.mark.parametrize("largeur, hauteur", [(1920, 1080), (1366, 768), (768, 1024), (390, 844)], ids=str)
+    def test_tailles_ecran(page, se_connecter, adresse, capture, largeur, hauteur):
+        page.set_viewport_size({"width": largeur, "height": hauteur})
+        se_connecter("accueil")
+        debordements = {}
+        for nom, chemin in [
+            ("tableau_de_bord", "/tableau-de-bord"),
+            ("patients", "/patients"),
+            ("fiche_patient", "/patients/3"),
+            ("rendez_vous", "/rendez-vous"),
+            ("formulaire_rdv", "/rendez-vous/nouveau"),
+        ]:
+            page.goto(f"{adresse}{chemin}")
+            capture(f"CT-NF-06_{largeur}px_{nom}", pleine_page=False)
+            largeur_document = page.evaluate("document.documentElement.scrollWidth")
+            if largeur_document &gt; largeur:
+                debordements[nom] = largeur_document
+&gt;       assert debordements == {}, f"pages plus larges que l'écran de {largeur} px : {debordements}"
+E       AssertionError: pages plus larges que l'écran de 390 px : {'patients': 591, 'fiche_patient': 437, 'rendez_vous': 596}
+E       assert {'patients': ...ez_vous': 596} == {}
+E         
+E         Left contains 3 more items:
+E         #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33mfiche_patient#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m437#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mpatients#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m591#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mrendez_vous#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m596#x1B[39;49;00m}#x1B[90m#x1B[39;49;00m
+E         Use -v to get more diff
+
+06_Tests_Automatises\ui\test_interface.py:331: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_coupure_reseau_pendant_saisie[chromium]" time="4.084" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_connexion_quatre_profils[firefox-admin]" time="6.294" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_connexion_quatre_profils[firefox-dr.diallo]" time="1.502" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_connexion_quatre_profils[firefox-accueil]" time="1.708" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_connexion_quatre_profils[firefox-responsable]" time="1.822" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_message_echec_identique[firefox-identifiant-existant]" time="2.108" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_message_echec_identique[firefox-identifiant-inconnu]" time="2.124" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_deconnexion_et_retour_arriere[firefox]" time="1.660" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_cookie_protege[firefox]" time="1.164" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_acces_sans_authentification[firefox-/tableau-de-bord]" time="0.754" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_acces_sans_authentification[firefox-/patients]" time="2.576" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_acces_sans_authentification[firefox-/rendez-vous]" time="0.934" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_xss_neutralise[firefox]" time="2.090" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_creation_patient[firefox]" time="1.984" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_champ_obligatoire_vide[firefox]" time="1.811" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_doublon_exact[firefox]" time="1.823" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_modification_patient[firefox]" time="1.210" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_recherche[firefox]" time="1.140" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_archivage[firefox]" time="0.858" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_fiche_et_historique[firefox]" time="0.650" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_responsable_sans_acces_patients[firefox]" time="1.655" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_planification[firefox]" time="1.060" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_chevauchement_commence_avant[firefox]" time="6.129"><failure message="AssertionError: Locator expected to contain text 'Le médecin a déjà un rendez-vous sur ce créneau.'&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_contain_text&quot; get_by_test_id(&quot;erreurs&quot;) with timeout 5000ms&#10;  - waiting for get_by_test_id(&quot;erreurs&quot;)&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - link &quot;SIGH-Démo&quot;:&#10;    - /url: /&#10;  - navigation &quot;Menu principal&quot;:&#10;    - link &quot;Tableau de bord&quot;:&#10;      - /url: /tableau-de-bord&#10;    - link &quot;Patients&quot;:&#10;      - /url: /patients&#10;[+73 more lines; full report in element text]">page = &lt;Page url='http://127.0.0.1:62912/rendez-vous?jour=2026-12-01&amp;message=cree'&gt;
+se_connecter = &lt;function se_connecter.&lt;locals&gt;._se_connecter at 0x000002A856059640&gt;, adresse = 'http://127.0.0.1:62912'
+capture = &lt;function capture.&lt;locals&gt;._capture at 0x000002A85604F320&gt;
+
+    @cas("CT-RDV-08")
+    def test_chevauchement_commence_avant(page, se_connecter, adresse, capture):
+        se_connecter("accueil")
+        planifier(page, adresse, 2, 1, jour(1).isoformat(), "09:45")
+        capture("CT-RDV-08_resultat_09h45")
+&gt;       expect(page.get_by_test_id("erreurs")).to_contain_text("Le médecin a déjà un rendez-vous sur ce créneau.")
+E       AssertionError: Locator expected to contain text 'Le médecin a déjà un rendez-vous sur ce créneau.'
+E       Actual value: None
+E       Error: element(s) not found 
+E       Call log:
+E         - Expect "to_contain_text" get_by_test_id("erreurs") with timeout 5000ms
+E         - waiting for get_by_test_id("erreurs")
+E       
+E       Aria snapshot:
+E       - banner:
+E         - link "SIGH-Démo":
+E           - /url: /
+E         - navigation "Menu principal":
+E           - link "Tableau de bord":
+E             - /url: /tableau-de-bord
+E           - link "Patients":
+E             - /url: /patients
+E           - link "Rendez-vous":
+E             - /url: /rendez-vous
+E         - text: accueil · Agent d'accueil
+E         - button "Se déconnecter"
+E       - main:
+E         - heading "Rendez-vous" [level=1]
+E         - link "Nouveau rendez-vous":
+E           - /url: /rendez-vous/nouveau
+E         - status: Rendez-vous planifié.
+E         - text: Jour
+E         - textbox "Jour": 2026-12-01
+E         - button "Afficher"
+E         - table:
+E           - rowgroup:
+E             - row "N° Début Fin Patient Médecin Motif Statut Actions":
+E               - columnheader "N°"
+E               - columnheader "Début"
+E               - columnheader "Fin"
+E               - columnheader "Patient"
+E               - columnheader "Médecin"
+E               - columnheader "Motif"
+E               - columnheader "Statut"
+E               - columnheader "Actions"
+E           - rowgroup:
+E             - row "21 2026-12-01 09:45:00 10:15 Sy Ibrahima Diallo Aïssatou planifie Reporter Annuler":
+E               - cell "21"
+E               - cell "2026-12-01 09:45:00"
+E               - cell "10:15"
+E               - cell "Sy Ibrahima"
+E               - cell "Diallo Aïssatou"
+E               - cell
+E               - cell "planifie"
+E               - cell "Reporter Annuler":
+E                 - link "Reporter":
+E                   - /url: /rendez-vous/21/reporter
+E                 - button "Annuler"
+E             - row "13 2026-12-01 10:00:00 10:30 Mendy Pape Diallo Aïssatou Créneau de référence (chevauchement) planifie Reporter Annuler":
+E               - cell "13"
+E               - cell "2026-12-01 10:00:00"
+E               - cell "10:30"
+E               - cell "Mendy Pape"
+E               - cell "Diallo Aïssatou"
+E               - cell "Créneau de référence (chevauchement)"
+E               - cell "planifie"
+E               - cell "Reporter Annuler":
+E                 - link "Reporter":
+E                   - /url: /rendez-vous/13/reporter
+E                 - button "Annuler"
+E             - row "14 2026-12-01 10:30:00 11:00 Diop Astou Diallo Aïssatou Créneau consécutif planifie Reporter Annuler":
+E               - cell "14"
+E               - cell "2026-12-01 10:30:00"
+E               - cell "11:00"
+E               - cell "Diop Astou"
+E               - cell "Diallo Aïssatou"
+E               - cell "Créneau consécutif"
+E               - cell "planifie"
+E               - cell "Reporter Annuler":
+E                 - link "Reporter":
+E                   - /url: /rendez-vous/14/reporter
+E                 - button "Annuler"
+E             - row "15 2026-12-01 14:00:00 14:45 Kane Ibrahima Sarr Mamadou Consultation planifie Reporter Annuler":
+E               - cell "15"
+E               - cell "2026-12-01 14:00:00"
+E               - cell "14:45"
+E               - cell "Kane Ibrahima"
+E               - cell "Sarr Mamadou"
+E               - cell "Consultation"
+E               - cell "planifie"
+E               - cell "Reporter Annuler":
+E                 - link "Reporter":
+E                   - /url: /rendez-vous/15/reporter
+E                 - button "Annuler"
+E       - contentinfo: Environnement de démonstration — données entièrement fictives · version 1.0
+
+06_Tests_Automatises\ui\test_interface.py:234: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_report[firefox]" time="2.671" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_annulation[firefox]" time="2.352" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tableau_de_bord_responsable[firefox-total-patients]" time="1.234" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tableau_de_bord_responsable[firefox-medecins-actifs]" time="1.467" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tableau_de_bord_responsable[firefox-rdv-du-jour]" time="6.424"><failure message="AssertionError: Locator expected to contain text '3'&#10;Actual value: 4 &#10;Call log:&#10;  - Expect &quot;to_contain_text&quot; get_by_test_id(&quot;rdv-du-jour&quot;) with timeout 5000ms&#10;  - waiting for get_by_test_id(&quot;rdv-du-jour&quot;)&#10;    13 × locator resolved to &lt;span class=&quot;valeur&quot; data-testid=&quot;rdv-du-jour&quot;&gt;4&lt;/span&gt;&#10;       - unexpected value &quot;4&quot;&#10;&#10;Aria snapshot:&#10;- text: &quot;4&quot;">page = &lt;Page url='http://127.0.0.1:62912/tableau-de-bord'&gt;, se_connecter = &lt;function se_connecter.&lt;locals&gt;._se_connecter at 0x000002A8560D5DD0&gt;
+capture = &lt;function capture.&lt;locals&gt;._capture at 0x000002A8560D6090&gt;, testid = 'rdv-du-jour', attendu = '3'
+
+    @pytest.mark.parametrize(
+        "testid, attendu",
+        [
+            pytest.param("total-patients", "28", marks=cas("CT-TDB-01"), id="total-patients"),
+            pytest.param("medecins-actifs", "9", marks=cas("CT-TDB-02"), id="medecins-actifs"),
+            pytest.param("rdv-du-jour", "3", marks=cas("CT-TDB-03"), id="rdv-du-jour"),
+            pytest.param("statistiques", "Médecine générale3", marks=cas("CT-TDB-05"), id="statistiques"),
+        ],
+    )
+    def test_tableau_de_bord_responsable(page, se_connecter, capture, testid, attendu):
+        se_connecter("responsable")
+        capture(f"CT-TDB_tableau_de_bord_responsable_{testid}")
+&gt;       expect(page.get_by_test_id(testid)).to_contain_text(attendu)
+E       AssertionError: Locator expected to contain text '3'
+E       Actual value: 4 
+E       Call log:
+E         - Expect "to_contain_text" get_by_test_id("rdv-du-jour") with timeout 5000ms
+E         - waiting for get_by_test_id("rdv-du-jour")
+E           13 × locator resolved to &lt;span class="valeur" data-testid="rdv-du-jour"&gt;4&lt;/span&gt;
+E              - unexpected value "4"
+E       
+E       Aria snapshot:
+E       - text: "4"
+
+06_Tests_Automatises\ui\test_interface.py:281: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tableau_de_bord_responsable[firefox-statistiques]" time="1.448" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_filtre_periode_invalide[firefox]" time="1.926" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_parcours_principal[firefox]" time="5.307" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tailles_ecran[firefox-1920-1080]" time="2.853" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tailles_ecran[firefox-1366-768]" time="2.830" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tailles_ecran[firefox-768-1024]" time="2.514" /><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_tailles_ecran[firefox-390-844]" time="2.353"><failure message="AssertionError: pages plus larges que l'écran de 390 px : {'patients': 606, 'fiche_patient': 440, 'rendez_vous': 617}&#10;assert {'patients': ...ez_vous': 617} == {}&#10;  &#10;  Left contains 3 more items:&#10;  #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33mfiche_patient#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m440#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mpatients#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m606#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mrendez_vous#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m617#x1B[39;49;00m}#x1B[90m#x1B[39;49;00m&#10;  Use -v to get more diff">page = &lt;Page url='http://127.0.0.1:62912/rendez-vous/nouveau'&gt;, se_connecter = &lt;function se_connecter.&lt;locals&gt;._se_connecter at 0x000002A8561D1640&gt;
+adresse = 'http://127.0.0.1:62912', capture = &lt;function capture.&lt;locals&gt;._capture at 0x000002A8561D1900&gt;, largeur = 390, hauteur = 844
+
+    @cas("CT-NF-06")
+    @pytest.mark.parametrize("largeur, hauteur", [(1920, 1080), (1366, 768), (768, 1024), (390, 844)], ids=str)
+    def test_tailles_ecran(page, se_connecter, adresse, capture, largeur, hauteur):
+        page.set_viewport_size({"width": largeur, "height": hauteur})
+        se_connecter("accueil")
+        debordements = {}
+        for nom, chemin in [
+            ("tableau_de_bord", "/tableau-de-bord"),
+            ("patients", "/patients"),
+            ("fiche_patient", "/patients/3"),
+            ("rendez_vous", "/rendez-vous"),
+            ("formulaire_rdv", "/rendez-vous/nouveau"),
+        ]:
+            page.goto(f"{adresse}{chemin}")
+            capture(f"CT-NF-06_{largeur}px_{nom}", pleine_page=False)
+            largeur_document = page.evaluate("document.documentElement.scrollWidth")
+            if largeur_document &gt; largeur:
+                debordements[nom] = largeur_document
+&gt;       assert debordements == {}, f"pages plus larges que l'écran de {largeur} px : {debordements}"
+E       AssertionError: pages plus larges que l'écran de 390 px : {'patients': 606, 'fiche_patient': 440, 'rendez_vous': 617}
+E       assert {'patients': ...ez_vous': 617} == {}
+E         
+E         Left contains 3 more items:
+E         #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33mfiche_patient#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m440#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mpatients#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m606#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mrendez_vous#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m617#x1B[39;49;00m}#x1B[90m#x1B[39;49;00m
+E         Use -v to get more diff
+
+06_Tests_Automatises\ui\test_interface.py:331: AssertionError</failure></testcase><testcase classname="06_Tests_Automatises.ui.test_interface" name="test_coupure_reseau_pendant_saisie[firefox]" time="6.603" /></testsuite></testsuites>
