@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Rendez-vous{% endblock %}
+{% block contenu %}
+<div class="titre-ligne">
+  <h1>Rendez-vous</h1>
+  {% if u.role == 'accueil' %}<a class="bouton" href="/rendez-vous/nouveau" data-testid="nouveau-rdv">Nouveau rendez-vous</a>{% endif %}
+</div>
+{% if message %}<p class="alerte succes" role="status" data-testid="message">{{ {'cree': 'Rendez-vous planifié.', 'annule': 'Rendez-vous annulé.', 'reporte': 'Rendez-vous reporté.'}.get(message, '') }}</p>{% endif %}
+<form method="get" class="filtre">
+  <label>Jour <input type="date" name="jour" value="{{ jour }}" data-testid="jour"></label>
+  <button type="submit" data-testid="afficher">Afficher</button>
+</form>
+<table data-testid="liste-rdv">
+  <thead><tr><th>N°</th><th>Début</th><th>Fin</th><th>Patient</th><th>Médecin</th><th>Motif</th><th>Statut</th>{% if u.role == 'accueil' %}<th>Actions</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for r in rdvs %}
+    <tr data-testid="rdv-{{ r.id }}"><td>{{ r.id }}</td><td>{{ r.debut.replace('T', ' ') }}</td><td>{{ r.fin[11:16] }}</td><td>{{ r.patient }}</td><td>{{ r.medecin }}</td><td>{{ r.motif }}</td><td>{{ r.statut }}</td>
+    {% if u.role == 'accueil' %}<td>{% if r.statut == 'planifie' %}
+      <a href="/rendez-vous/{{ r.id }}/reporter" data-testid="reporter-{{ r.id }}">Reporter</a>
+      <form method="post" action="/rendez-vous/{{ r.id }}/annuler" class="en-ligne"><button type="submit" class="lien" data-testid="annuler-{{ r.id }}">Annuler</button></form>
+    {% endif %}</td>{% endif %}</tr>
+  {% else %}
+    <tr><td colspan="8">Aucun rendez-vous.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block contenu %}
+<section class="carte">
+  <h1>{{ titre }}</h1>
+  {% if erreurs %}<div class="alerte erreur" role="alert" data-testid="erreurs"><ul>{% for e in erreurs %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+  <form method="post" class="grille">
+    <label>Nom * <input name="nom" value="{{ patient.nom or '' }}" data-testid="nom"></label>
+    <label>Prénom * <input name="prenom" value="{{ patient.prenom or '' }}" data-testid="prenom"></label>
+    <label>Date de naissance * <input type="date" name="date_naissance" value="{{ patient.date_naissance or '' }}" data-testid="date-naissance"></label>
+    <label>Sexe *
+      <select name="sexe" data-testid="sexe">
+        <option value="">—</option>
+        <option value="F" {% if patient.sexe == 'F' %}selected{% endif %}>F</option>
+        <option value="M" {% if patient.sexe == 'M' %}selected{% endif %}>M</option>
+      </select>
+    </label>
+    <label>Adresse * <input name="adresse" value="{{ patient.adresse or '' }}" data-testid="adresse"></label>
+    <label>Téléphone * <input name="telephone" value="{{ patient.telephone or '' }}" placeholder="77 123 45 67" data-testid="telephone"></label>
+    <label>Adresse électronique <input name="email" value="{{ patient.email or '' }}" data-testid="email"></label>
+    <label>Personne à contacter en cas d'urgence * <input name="contact_urgence" value="{{ patient.contact_urgence or '' }}" data-testid="contact-urgence"></label>
+    <div class="actions"><button type="submit" data-testid="enregistrer">Enregistrer</button> <a href="/patients">Annuler</a></div>
+  </form>
+  <p class="note">* champ obligatoire</p>
+</section>
+{% endblock %}

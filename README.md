@@ -18,4 +18,18 @@ Mission de test complète (ISTQB, ISO/IEC/IEEE 29119, ISO/IEC 25010, loi sénég
 | `10_Synthese` | Dossier de synthèse |
 | `app` | Application de démonstration SIGH-Démo |
 
-Les instructions d'installation et d'exécution seront complétées au fil de la campagne.
+## Lancer l'application de démonstration
+
+Sous Windows (Git Bash), dans le dossier du dépôt :
+
+```bash
+py -3.14 -m venv .venv
+source .venv/Scripts/activate
+pip install -r requirements.txt
+playwright install chromium firefox webkit
+
+python 04_Jeux_Donnees/generer_donnees.py --exporter   # base sigh.db, données fictives
+uvicorn app.main:app --reload                          # http://127.0.0.1:8000
+```
+
+Documentation interactive de l'API : http://127.0.0.1:8000/docs. Comptes de démonstration : `04_Jeux_Donnees/README.md`.

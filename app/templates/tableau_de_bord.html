@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block contenu %}
+<h1>Tableau de bord</h1>
+{% set i = donnees.indicateurs %}
+<div class="indicateurs">
+  {% if i.total_patients is defined %}<div class="indicateur"><span class="valeur" data-testid="total-patients">{{ i.total_patients }}</span><span>patients</span></div>{% endif %}
+  {% if i.medecins_actifs is defined %}<div class="indicateur"><span class="valeur" data-testid="medecins-actifs">{{ i.medecins_actifs }}</span><span>médecins actifs</span></div>{% endif %}
+  <div class="indicateur"><span class="valeur" data-testid="rdv-du-jour">{{ i.rendez_vous_du_jour }}</span><span>rendez-vous aujourd'hui</span></div>
+  <div class="indicateur"><span class="valeur" data-testid="hospitalisations-en-cours">{{ i.hospitalisations_en_cours }}</span><span>hospitalisations en cours</span></div>
+</div>
+{% if i.consultations_par_specialite is defined %}
+<section class="carte">
+  <h2>Consultations par spécialité</h2>
+  <form method="get" class="filtre">
+    <label>Du <input type="date" name="debut" value="{{ donnees.periode.debut }}" data-testid="debut"></label>
+    <label>au <input type="date" name="fin" value="{{ donnees.periode.fin }}" data-testid="fin"></label>
+    <button type="submit" data-testid="filtrer">Filtrer</button>
+  </form>
+  {% if erreur %}<p class="alerte erreur" role="alert" data-testid="erreur-periode">{{ erreur }}</p>{% endif %}
+  <table data-testid="statistiques">
+    <thead><tr><th>Spécialité</th><th>Consultations</th></tr></thead>
+    <tbody>{% for specialite, nombre in i.consultations_par_specialite.items() %}<tr><td>{{ specialite }}</td><td>{{ nombre }}</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

@@ -107,7 +107,7 @@ Convention d'identification : `EF-<module>-nn` pour une exigence fonctionnelle, 
 |---|---|
 | RG-DOS-01 | Chaque dossier est associé à un patient unique ; un patient n'a qu'un seul dossier. |
 | RG-DOS-02 | Seul un médecin ayant le patient en charge (§ 1.8) peut consulter ou modifier un dossier ; un accès refusé est lui aussi journalisé. |
-| RG-DOS-03 | Toute modification conserve l'auteur, la date, l'ancienne et la nouvelle valeur ; le journal d'audit n'est ni modifiable ni supprimable par l'application. |
+| RG-DOS-03 | Toute modification conserve la version précédente, son auteur et sa date (historique des versions, réservé aux médecins) ; le journal d'audit enregistre qui, quoi et quand, sans contenu médical, et n'est ni modifiable ni supprimable. |
 | RG-DOS-04 | Aucune donnée médicale n'apparaît dans les journaux techniques ni dans les messages d'erreur. |
 
 ### 1.6 Module 6 — Gestion des hospitalisations (HOS)
@@ -207,7 +207,7 @@ L = lecture ; É = écriture (création, modification) ; A = archivage, annulati
 | R06 | Compromission de compte : mot de passe faible, attaque par force brute, mot de passe stocké en clair | Moyenne (2) | Élevé (3) | **6 — élevée** | Politique de mot de passe ; verrouillage après 5 échecs ; hachage avec sel | Tentatives répétées ; mots de passe trop simples ; inspection de la base |
 | R07 | Session non expirée ou non invalidée sur un poste partagé (accueil) | Moyenne (2) | Élevé (3) | **6 — élevée** | Expiration après 30 min ; invalidation à la déconnexion ; cookie `HttpOnly` | Réutiliser un jeton après déconnexion ; simuler l'inactivité ; inspecter les attributs du cookie |
 | R08 | Injection SQL ou script intersite (XSS) par les champs de saisie | Faible (1) | Élevé (3) | 3 — moyenne | Requêtes paramétrées ; échappement des affichages | Saisie de charges d'injection dans la recherche et les formulaires (environnement autorisé) |
-| R09 | Modification d'une information médicale sans trace | Moyenne (2) | Élevé (3) | **6 — élevée** | Journal d'audit écrit dans la même transaction que la modification | Modifier une information, vérifier l'entrée d'audit (auteur, date, ancienne et nouvelle valeur) |
+| R09 | Modification d'une information médicale sans trace | Moyenne (2) | Élevé (3) | **6 — élevée** | Journal d'audit écrit dans la même transaction que la modification | Modifier une information, vérifier la version précédente conservée et l'entrée d'audit (auteur, date, action) |
 | R10 | Hospitalisation incohérente : sortie avant admission, deux séjours en cours, statut non mis à jour | Moyenne (2) | Moyen (2) | 4 — moyenne | Contrôles de dates et de statut ; contrainte d'unicité du séjour en cours | Valeurs limites sur les dates ; double admission ; vérification du statut après sortie |
 | R11 | Indicateurs du tableau de bord différents des données réelles | Moyenne (2) | Moyen (2) | 4 — moyenne | Indicateurs calculés par requête directe, sans cache | Comparer chaque indicateur à une requête indépendante sur la base, avant et après modification des données |
 | R12 | Temps de réponse dégradés aux heures de pointe | Moyenne (2) | Moyen (2) | 4 — moyenne | Index sur les champs de recherche ; mesure régulière | Test de charge avec utilisateurs simultanés ; identification des opérations lentes |

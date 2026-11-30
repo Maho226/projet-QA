@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titre %}Reporter un rendez-vous{% endblock %}
+{% block contenu %}
+<section class="carte etroite">
+  <h1>Reporter le rendez-vous n° {{ rdv.id }}</h1>
+  <p>Actuellement : {{ rdv.debut.replace('T', ' ') }}</p>
+  {% if erreurs %}<div class="alerte erreur" role="alert" data-testid="erreurs"><ul>{% for e in erreurs %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+  <form method="post">
+    <label>Nouvelle date <input type="date" name="date" required data-testid="date"></label>
+    <label>Nouvelle heure <input type="time" name="heure" required data-testid="heure"></label>
+    <button type="submit" data-testid="confirmer-report">Reporter</button>
+  </form>
+</section>
+{% endblock %}

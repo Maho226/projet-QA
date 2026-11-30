@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titre %}Patient {{ patient.id }}{% endblock %}
+{% block contenu %}
+{% if message %}<p class="alerte succes" role="status" data-testid="message">{{ {'cree': 'Patient enregistré.', 'modifie': 'Modifications enregistrées.', 'archive': 'Patient archivé.'}.get(message, '') }}</p>{% endif %}
+<section class="carte">
+  <div class="titre-ligne">
+    <h1 data-testid="nom-patient">{{ patient.nom }} {{ patient.prenom }}</h1>
+    {% if patient.archive %}<span class="etiquette" data-testid="archive">Archivé</span>{% endif %}
+  </div>
+  <dl class="fiche" data-testid="fiche-patient">
+    <dt>Identifiant</dt><dd data-testid="id-patient">{{ patient.id }}</dd>
+    <dt>Date de naissance</dt><dd>{{ patient.date_naissance }}</dd>
+    <dt>Sexe</dt><dd>{{ patient.sexe }}</dd>
+    <dt>Adresse</dt><dd>{{ patient.adresse }}</dd>
+    <dt>Téléphone</dt><dd>{{ patient.telephone }}</dd>
+    <dt>Adresse électronique</dt><dd>{{ patient.email or '—' }}</dd>
+    <dt>Contact d'urgence</dt><dd>{{ patient.contact_urgence }}</dd>
+    <dt>Enregistré le</dt><dd>{{ patient.date_enregistrement }}</dd>
+  </dl>
+  {% if u.role in ('administrateur', 'accueil') and not patient.archive %}
+  <div class="actions">
+    <a class="bouton" href="/patients/{{ patient.id }}/modifier" data-testid="modifier">Modifier</a>
+    <form method="post" action="/patients/{{ patient.id }}/archiver"><button type="submit" class="secondaire" data-testid="archiver">Archiver</button></form>
+  </div>
+  {% endif %}
+</section>
+<section class="carte">
+  <h2>Historique des consultations</h2>
+  <table data-testid="historique-consultations">
+    <thead><tr><th>Date</th><th>Médecin</th><th>Spécialité</th><th>Statut</th></tr></thead>
+    <tbody>{% for c in historique.consultations %}<tr><td>{{ c.debut.replace('T', ' ') }}</td><td>{{ c.medecin }}</td><td>{{ c.specialite }}</td><td>{{ c.statut }}</td></tr>{% else %}<tr><td colspan="4">Aucune consultation.</td></tr>{% endfor %}</tbody>
+  </table>
+  <h2>Historique des hospitalisations</h2>
+  <table data-testid="historique-hospitalisations">
+    <thead><tr><th>Admission</th><th>Sortie</th><th>Service</th><th>Médecin responsable</th><th>Statut</th></tr></thead>
+    <tbody>{% for h in historique.hospitalisations %}<tr><td>{{ h.admission.replace('T', ' ') }}</td><td>{{ (h.sortie or '—').replace('T', ' ') }}</td><td>{{ h.service }}</td><td>{{ h.medecin }}</td><td>{{ h.statut }}</td></tr>{% else %}<tr><td colspan="5">Aucune hospitalisation.</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% endblock %}

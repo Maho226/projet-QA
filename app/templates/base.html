@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}SIGH-Démo{% endblock %} · SIGH-Démo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="entete">
+    <a class="marque" href="/">SIGH-Démo</a>
+    {% if u %}
+    <nav class="menu" aria-label="Menu principal">
+      <a href="/tableau-de-bord">Tableau de bord</a>
+      {% if u.role in ('administrateur', 'accueil', 'medecin') %}<a href="/patients">Patients</a>
+      <a href="/rendez-vous">Rendez-vous</a>{% endif %}
+    </nav>
+    <div class="session">
+      <span data-testid="utilisateur">{{ u.identifiant }} · {{ libelles_roles[u.role] }}</span>
+      <form method="post" action="/deconnexion"><button type="submit" class="lien" data-testid="deconnexion">Se déconnecter</button></form>
+    </div>
+    {% endif %}
+  </header>
+  <main class="contenu">
+    {% block contenu %}{% endblock %}
+  </main>
+  <footer class="pied">Environnement de démonstration — données entièrement fictives · version {{ version }}</footer>
+</body>
+</html>

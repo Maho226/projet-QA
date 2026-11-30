@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titre %}Patients{% endblock %}
+{% block contenu %}
+<div class="titre-ligne">
+  <h1>Patients</h1>
+  {% if u.role in ('administrateur', 'accueil') %}<a class="bouton" href="/patients/nouveau" data-testid="nouveau-patient">Nouveau patient</a>{% endif %}
+</div>
+<form method="get" class="filtre" role="search">
+  <label>Rechercher <input name="q" value="{{ q }}" placeholder="Identifiant, nom, prénom ou téléphone" data-testid="recherche"></label>
+  <button type="submit" data-testid="rechercher">Rechercher</button>
+</form>
+<p data-testid="nombre-resultats">{{ patients|length }} patient(s)</p>
+<table data-testid="liste-patients">
+  <thead><tr><th>N°</th><th>Nom</th><th>Prénom</th><th>Date de naissance</th><th>Sexe</th><th>Téléphone</th><th>Adresse</th><th>Enregistré le</th></tr></thead>
+  <tbody>
+  {% for p in patients %}
+    <tr><td>{{ p.id }}</td><td><a href="/patients/{{ p.id }}">{{ p.nom }}</a></td><td>{{ p.prenom }}</td><td>{{ p.date_naissance }}</td><td>{{ p.sexe }}</td><td>{{ p.telephone }}</td><td>{{ p.adresse }}</td><td>{{ p.date_enregistrement[:10] }}</td></tr>
+  {% else %}
+    <tr><td colspan="8">Aucun patient trouvé.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

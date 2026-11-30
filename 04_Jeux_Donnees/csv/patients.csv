@@ -1,0 +1,31 @@
+﻿id;nom;prenom;date_naissance;sexe;adresse;telephone;email;contact_urgence;date_enregistrement;archive
+1;Diop;Astou;2002-11-11;F;238 rue 23, Yoff, Dakar;781280435;astou.diop1@exemple.test;Cheikh Diop (parent) 765832730;2024-10-11T09:00:00;0
+2;Sy;Ibrahima;2008-05-10;M;7 rue 24, Ouakam, Dakar;777083634;ibrahima.sy2@exemple.test;Khady Sy (frère) 785184138;2026-07-21T09:00:00;0
+3;Sy;Babacar;2003-02-14;M;235 rue 34, Guédiawaye, Dakar;779462351;;Babacar Sy (sœur) 776679821;2025-06-18T09:00:00;0
+4;Gueye;Rokhaya;1956-01-23;F;121 rue 10, HLM, Dakar;752047042;rokhaya.gueye4@exemple.test;Mariama Gueye (sœur) 787204296;2025-01-18T09:00:00;0
+5;Sy;Pape;1972-09-13;M;207 rue 26, Yoff, Dakar;754938778;pape.sy5@exemple.test;Pape Sy (enfant) 788034489;2024-06-22T09:00:00;0
+6;Ndiaye;Moussa;1959-11-20;M;236 rue 13, Guédiawaye, Dakar;777829190;;Modou Ndiaye (frère) 776038721;2025-05-16T09:00:00;0
+7;Sy;Modou;1944-05-11;M;67 rue 29, Parcelles Assainies, Dakar;778038740;modou.sy7@exemple.test;Mariama Sy (frère) 778643174;2026-08-17T09:00:00;0
+8;Seck;Pape;1952-04-24;M;24 rue 1, HLM, Dakar;789170267;pape.seck8@exemple.test;Khady Seck (frère) 770235427;2024-06-17T09:00:00;0
+9;Faye;Rokhaya;1971-02-20;F;40 rue 1, Ouakam, Dakar;789634879;;Pape Faye (conjoint) 765993671;2024-08-25T09:00:00;0
+10;Sy;Cheikh;1968-08-19;M;22 rue 27, Parcelles Assainies, Dakar;759831938;cheikh.sy10@exemple.test;Babacar Sy (parent) 784876803;2025-12-12T09:00:00;0
+11;Ba;Modou;2006-04-13;M;14 rue 23, Ouakam, Dakar;700429199;modou.ba11@exemple.test;Mariama Ba (conjoint) 771232006;2025-05-17T09:00:00;0
+12;Mbaye;Mamadou;1997-06-04;M;40 rue 38, Liberté 6, Dakar;757274727;;Abdoulaye Mbaye (frère) 782864434;2025-01-21T09:00:00;0
+13;Mendy;Pape;1969-11-23;M;51 rue 12, Médina, Dakar;780808451;pape.mendy13@exemple.test;Pape Mendy (conjoint) 770572987;2025-07-16T09:00:00;0
+14;Diop;Astou;1956-11-17;F;170 rue 12, Yoff, Dakar;767136260;astou.diop14@exemple.test;Modou Diop (parent) 752690909;2025-04-24T09:00:00;0
+15;Kane;Ibrahima;1979-03-12;M;200 rue 27, Guédiawaye, Dakar;772968934;;Bineta Kane (parent) 778348383;2025-11-22T09:00:00;0
+16;Sow;Pape;2007-09-26;M;2 rue 6, HLM, Dakar;766845145;pape.sow16@exemple.test;Mariama Sow (enfant) 753881154;2025-04-11T09:00:00;0
+17;Seck;Awa;1960-06-18;F;159 rue 18, Liberté 6, Dakar;783597623;awa.seck17@exemple.test;Pape Seck (sœur) 751840351;2025-03-17T09:00:00;0
+18;Diallo;Babacar;2011-03-04;M;28 rue 4, Ouakam, Dakar;751783754;;Mariama Diallo (enfant) 772873519;2025-05-21T09:00:00;0
+19;Touré;Abdoulaye;1948-05-11;M;4 rue 27, Guédiawaye, Dakar;770258872;abdoulaye.toure19@exemple.test;Bineta Touré (parent) 761054935;2026-08-24T09:00:00;0
+20;Diop;Mariama;1979-02-04;F;200 rue 30, Sicap Baobab, Dakar;780637716;mariama.diop20@exemple.test;Alioune Diop (sœur) 765284394;2025-09-03T09:00:00;0
+21;Faye;Babacar;2016-08-14;M;100 rue 19, Ouakam, Dakar;707327304;;Ibrahima Faye (conjoint) 784220771;2026-09-27T09:00:00;0
+22;Mbaye;Mamadou;1955-05-25;M;139 rue 22, Pikine, Dakar;780941959;mamadou.mbaye22@exemple.test;Moussa Mbaye (frère) 780340075;2024-10-13T09:00:00;0
+23;Mendy;Aminata;1955-02-02;F;8 rue 28, Sicap Baobab, Dakar;755972209;aminata.mendy23@exemple.test;Modou Mendy (parent) 765070765;2025-08-22T09:00:00;0
+24;Gueye;Modou;1993-11-08;M;170 rue 35, Liberté 6, Dakar;774277759;;Ndèye Gueye (parent) 780476760;2024-08-07T09:00:00;0
+25;Diop;Mariama;1942-05-18;F;36 rue 38, Grand Yoff, Dakar;759277500;mariama.diop25@exemple.test;Ousmane Diop (frère) 765280539;2026-09-13T09:00:00;0
+26;Camara;Mamadou;1980-01-22;M;249 rue 15, Liberté 6, Dakar;756695356;mamadou.camara26@exemple.test;Astou Camara (conjoint) 770978059;2024-10-27T09:00:00;0
+27;Sy;Ousmane;1975-06-28;M;164 rue 30, Liberté 6, Dakar;779740511;;Ibrahima Sy (parent) 767705233;2025-12-06T09:00:00;0
+28;Thiam;Aminata;1959-08-01;F;164 rue 12, Grand Yoff, Dakar;766254443;aminata.thiam28@exemple.test;Modou Thiam (enfant) 770629251;2025-04-10T09:00:00;0
+29;Sow;Cheikh;1942-09-07;M;245 rue 26, Yoff, Dakar;788667041;cheikh.sow29@exemple.test;Rokhaya Sow (sœur) 780748986;2024-07-12T09:00:00;1
+30;Sow;Bineta;1950-03-24;F;80 rue 3, Sicap Baobab, Dakar;752721443;;Moussa Sow (frère) 784386303;2025-12-26T09:00:00;1

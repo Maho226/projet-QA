@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Nouveau rendez-vous{% endblock %}
+{% block contenu %}
+<section class="carte">
+  <h1>Nouveau rendez-vous</h1>
+  {% if erreurs %}<div class="alerte erreur" role="alert" data-testid="erreurs"><ul>{% for e in erreurs %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+  <form method="post" class="grille">
+    <label>Patient *
+      <select name="patient_id" data-testid="patient">
+        <option value="">—</option>
+        {% for p in patients %}<option value="{{ p.id }}" {% if saisie.patient_id == p.id|string %}selected{% endif %}>{{ p.id }} · {{ p.nom }} {{ p.prenom }} ({{ p.date_naissance }})</option>{% endfor %}
+      </select>
+    </label>
+    <label>Médecin *
+      <select name="medecin_id" data-testid="medecin">
+        <option value="">—</option>
+        {% for m in medecins %}<option value="{{ m.id }}" {% if saisie.medecin_id == m.id|string %}selected{% endif %}>{{ m.nom }} {{ m.prenom }} · {{ m.specialite }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Date * <input type="date" name="date" value="{{ saisie.date or '' }}" data-testid="date"></label>
+    <label>Heure * <input type="time" name="heure" value="{{ saisie.heure or '' }}" data-testid="heure"></label>
+    <label>Durée (minutes) * <input type="number" name="duree_minutes" min="15" max="120" step="5" value="{{ saisie.duree_minutes or '' }}" data-testid="duree"></label>
+    <label>Motif <input name="motif" value="{{ saisie.motif or '' }}" data-testid="motif"></label>
+    <div class="actions"><button type="submit" data-testid="planifier">Planifier</button> <a href="/rendez-vous">Annuler</a></div>
+  </form>
+</section>
+{% endblock %}
