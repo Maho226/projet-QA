@@ -8,15 +8,15 @@ Ce dossier contient le registre des anomalies détectées pendant la campagne su
 
 | ID | Titre | Type | Module | Cas de test | Gravité | Priorité | Statut |
 |---|---|---|---|---|---|---|---|
-| [ANO-01](ANO-01_dossier_medical_accessible.md) | Dossier médical lisible par l'accueil, le responsable et l'administrateur | Simulée | Dossiers médicaux | CT-DOS-05, CT-AUT-11 | **Critique** | Immédiate | Corrigée (1.1), à retester |
-| [ANO-02](ANO-02_session_non_invalidee.md) | La déconnexion n'invalide pas la session | Simulée | Authentification | CT-AUT-04 | Majeure | Haute | Corrigée (1.1), à retester |
-| [ANO-03](ANO-03_doublon_casse_accents.md) | Doublon de patient non détecté si la casse ou les accents diffèrent | Simulée | Patients | CT-PAT-07 | Majeure | Haute | Corrigée (1.1), à retester |
-| [ANO-04](ANO-04_chevauchement_rendez_vous.md) | Chevauchement accepté quand le nouveau rendez-vous commence avant l'existant | Simulée | Rendez-vous | CT-RDV-08 | Majeure | Haute | Corrigée (1.1), à retester |
-| [ANO-05](ANO-05_sortie_avant_admission.md) | Sortie acceptée le jour de l'admission à une heure antérieure | Simulée | Hospitalisations | CT-HOS-06 | Moyenne | Normale | Corrigée (1.1), à retester |
-| [ANO-06](ANO-06_rendez_vous_du_jour.md) | « Rendez-vous aujourd'hui » compte les rendez-vous annulés | Simulée | Tableau de bord | CT-TDB-03 | Moyenne | Normale | Corrigée (1.1), à retester |
-| [ANO-07](ANO-07_affichage_390px.md) | Pages plus larges que l'écran sur un téléphone (390 px) | **Réelle** | Interface (compatibilité) | CT-NF-06 | Mineure | Basse | Corrigée (1.1), à retester |
+| [ANO-01](ANO-01_dossier_medical_accessible.md) | Dossier médical lisible par l'accueil, le responsable et l'administrateur | Simulée | Dossiers médicaux | CT-DOS-05, CT-AUT-11 | **Critique** | Immédiate | **Validée (fermée)** |
+| [ANO-02](ANO-02_session_non_invalidee.md) | La déconnexion n'invalide pas la session | Simulée | Authentification | CT-AUT-04 | Majeure | Haute | **Validée (fermée)** |
+| [ANO-03](ANO-03_doublon_casse_accents.md) | Doublon de patient non détecté si la casse ou les accents diffèrent | Simulée | Patients | CT-PAT-07 | Majeure | Haute | **Validée (fermée)** |
+| [ANO-04](ANO-04_chevauchement_rendez_vous.md) | Chevauchement accepté quand le nouveau rendez-vous commence avant l'existant | Simulée | Rendez-vous | CT-RDV-08 | Majeure | Haute | **Validée (fermée)** |
+| [ANO-05](ANO-05_sortie_avant_admission.md) | Sortie acceptée le jour de l'admission à une heure antérieure | Simulée | Hospitalisations | CT-HOS-06 | Moyenne | Normale | **Validée (fermée)** |
+| [ANO-06](ANO-06_rendez_vous_du_jour.md) | « Rendez-vous aujourd'hui » compte les rendez-vous annulés | Simulée | Tableau de bord | CT-TDB-03 | Moyenne | Normale | **Validée (fermée)** |
+| [ANO-07](ANO-07_affichage_390px.md) | Pages plus larges que l'écran sur un téléphone (390 px) | **Réelle** | Interface (compatibilité) | CT-NF-06 | Mineure | Basse | **Validée (fermée)** |
 
-**Synthèse (version 1.0) :** 7 anomalies — 1 critique, 3 majeures, 2 moyennes, 1 mineure ; 6 simulées, 1 réelle.
+**Synthèse :** 7 anomalies détectées sur la version 1.0 — 1 critique, 3 majeures, 2 moyennes, 1 mineure ; 6 simulées, 1 réelle. Toutes corrigées dans la version 1.1, retestées et **validées** le 01/12/2026 (`08_Regression/rapport_regression.md`) ; aucune anomalie ouverte, aucune rouverte.
 
 ## 2. Échelles
 

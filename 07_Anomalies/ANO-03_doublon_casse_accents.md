@@ -11,7 +11,7 @@
 | Détection | 30/11/2026, KABORE Mohamed (test automatisé d'API) |
 | Gravité | Majeure |
 | Priorité | Haute |
-| Statut | Corrigée dans la version 1.1, à retester |
+| Statut | **Validée (fermée)** le 01/12/2026, version 1.1 |
 
 ## Description
 
@@ -40,9 +40,9 @@ Profil « accueil », `POST /api/patients` (autres champs valides) :
 
 `cle_doublon` normalise le nom et le prénom avant comparaison : suppression des accents, casse ignorée (`casefold`), espaces multiples réduits.
 
-## Vérification prévue
+## Vérification (version 1.1)
 
-Rejeu de CT-PAT-07, CT-PAT-06 (doublon exact), CT-PAT-09 (homonymes légitimes n° 1 et n° 14, de dates différentes, toujours acceptés), CT-PAT-08 (modification) et de la campagne de régression complète.
+CT-PAT-07 : 409 « doublon » pour « DIOP astou » et « Toure » ; CT-PAT-06, 08 et 09 réussis (les homonymes de dates différentes restent acceptés). Campagne de régression complète sans nouvelle anomalie. Preuves de la régression (`08_Regression/index_preuves.md`) : PR-163.
 
 ## Historique
 
@@ -51,3 +51,5 @@ Rejeu de CT-PAT-07, CT-PAT-06 (doublon exact), CT-PAT-09 (homonymes légitimes n
 | 30/11/2026 | Détectée | Échec de CT-PAT-07 (2 variantes) |
 | 01/12/2026 | Documentée, affectée | Gravité majeure, priorité haute |
 | 01/12/2026 | Corrigée | Version 1.1 |
+| 01/12/2026 | Retestée | Cas d'origine réussi sur la version 1.1 |
+| 01/12/2026 | Validée (fermée) | Régression sans nouvelle anomalie (`08_Regression/rapport_regression.md`) |

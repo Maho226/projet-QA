@@ -11,7 +11,7 @@
 | Détection | 30/11/2026, KABORE Mohamed (test automatisé d'API, valeurs limites) |
 | Gravité | Moyenne |
 | Priorité | Normale |
-| Statut | Corrigée dans la version 1.1, à retester |
+| Statut | **Validée (fermée)** le 01/12/2026, version 1.1 |
 
 ## Description
 
@@ -41,9 +41,9 @@ Séjour n° 8 : admission à J−2, 10 h 00. Profil « accueil », `POST /api/ho
 
 `enregistrer_sortie` compare les dates **et** heures complètes : `sortie < admission` est refusé.
 
-## Vérification prévue
+## Vérification (version 1.1)
 
-Rejeu de CT-HOS-06 (trois valeurs limites), CT-HOS-07 et CT-HOS-08 (sortie nominale et séjour terminé), CT-TDB-04 et de la campagne de régression complète.
+CT-HOS-06 : sortie la veille et le même jour une heure avant refusées (422), sortie à l'heure d'admission acceptée ; CT-HOS-07, 08 et CT-TDB-04 réussis. Campagne de régression complète sans nouvelle anomalie. Preuves de la régression (`08_Regression/index_preuves.md`) : PR-163.
 
 ## Historique
 
@@ -52,3 +52,5 @@ Rejeu de CT-HOS-06 (trois valeurs limites), CT-HOS-07 et CT-HOS-08 (sortie nomin
 | 30/11/2026 | Détectée | Échec de CT-HOS-06, valeur « même jour, une heure avant » |
 | 01/12/2026 | Documentée, affectée | Gravité moyenne, priorité normale |
 | 01/12/2026 | Corrigée | Version 1.1 |
+| 01/12/2026 | Retestée | Cas d'origine réussi sur la version 1.1 |
+| 01/12/2026 | Validée (fermée) | Régression sans nouvelle anomalie (`08_Regression/rapport_regression.md`) |

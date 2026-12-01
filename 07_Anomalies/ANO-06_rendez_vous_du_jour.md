@@ -11,7 +11,7 @@
 | Détection | 30/11/2026, KABORE Mohamed (tests automatisés, oracle SQL indépendant) |
 | Gravité | Moyenne |
 | Priorité | Normale |
-| Statut | Corrigée dans la version 1.1, à retester |
+| Statut | **Validée (fermée)** le 01/12/2026, version 1.1 |
 
 ## Description
 
@@ -44,9 +44,9 @@ Le défaut touche aussi le compte « accueil » et le médecin concerné (dr.dia
 
 La requête exclut les rendez-vous de statut « annule », pour tous les profils.
 
-## Vérification prévue
+## Vérification (version 1.1)
 
-Rejeu de CT-TDB-01 à CT-TDB-08 (tous les indicateurs, contre l'oracle SQL) et de la campagne de régression complète.
+CT-TDB-03 : 3, égal à la requête de contrôle (API et page, trois moteurs) ; CT-TDB-01 à 08 réussis. Campagne de régression complète sans nouvelle anomalie. Preuves de la régression (`08_Regression/index_preuves.md`) : PR-163, PR-073 à 075.
 
 ## Historique
 
@@ -55,3 +55,5 @@ Rejeu de CT-TDB-01 à CT-TDB-08 (tous les indicateurs, contre l'oracle SQL) et d
 | 30/11/2026 | Détectée | Échec de CT-TDB-03 (API et interface, trois moteurs) |
 | 01/12/2026 | Documentée, affectée | Gravité moyenne, priorité normale |
 | 01/12/2026 | Corrigée | Version 1.1 |
+| 01/12/2026 | Retestée | Cas d'origine réussi sur la version 1.1 |
+| 01/12/2026 | Validée (fermée) | Régression sans nouvelle anomalie (`08_Regression/rapport_regression.md`) |

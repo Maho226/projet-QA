@@ -11,7 +11,7 @@
 | Détection | 30/11/2026, KABORE Mohamed (test automatisé d'API) |
 | Gravité | Majeure |
 | Priorité | Haute |
-| Statut | Corrigée dans la version 1.1, à retester |
+| Statut | **Validée (fermée)** le 01/12/2026, version 1.1 |
 
 ## Description
 
@@ -44,9 +44,9 @@ Le volet « interface » de CT-AUT-04 (retour arrière du navigateur après déc
 
 `deconnecter` marque la session comme invalide (`UPDATE sessions SET valide = 0`), dans une transaction ; `utilisateur_courant` refuse déjà toute session invalide (401).
 
-## Vérification prévue
+## Vérification (version 1.1)
 
-Rejeu de CT-AUT-04 (API et interface), de CT-AUT-05 (expiration) et de la campagne de régression complète.
+CT-AUT-04 : l'ancien jeton est refusé (401) après déconnexion ; le retour arrière du navigateur renvoie à la connexion ; CT-AUT-05 et CT-AUT-01 à 13 réussis. Campagne de régression complète sans nouvelle anomalie. Preuves de la régression (`08_Regression/index_preuves.md`) : PR-163, PR-061 à 063.
 
 ## Historique
 
@@ -55,3 +55,5 @@ Rejeu de CT-AUT-04 (API et interface), de CT-AUT-05 (expiration) et de la campag
 | 30/11/2026 | Détectée | Échec de CT-AUT-04 (volet API) |
 | 01/12/2026 | Documentée, affectée | Gravité majeure, priorité haute |
 | 01/12/2026 | Corrigée | Version 1.1 |
+| 01/12/2026 | Retestée | Cas d'origine réussi sur la version 1.1 |
+| 01/12/2026 | Validée (fermée) | Régression sans nouvelle anomalie (`08_Regression/rapport_regression.md`) |

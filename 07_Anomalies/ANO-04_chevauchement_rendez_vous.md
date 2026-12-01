@@ -11,7 +11,7 @@
 | Détection | 30/11/2026, KABORE Mohamed (tests automatisés d'API et d'interface) |
 | Gravité | Majeure |
 | Priorité | Haute |
-| Statut | Corrigée dans la version 1.1, à retester |
+| Statut | **Validée (fermée)** le 01/12/2026, version 1.1 |
 
 ## Description
 
@@ -42,9 +42,9 @@ Dans l'interface (Rendez-vous > Nouveau rendez-vous, 09:45), le message « Rende
 
 `chevauche` teste l'intersection des intervalles semi-ouverts : `debut < autre_fin and autre_debut < fin`. Les créneaux consécutifs (fin de l'un = début de l'autre) restent autorisés.
 
-## Vérification prévue
+## Vérification (version 1.1)
 
-Rejeu de CT-RDV-07, CT-RDV-08, CT-RDV-09 (toute la table de décision), CT-RDV-10 et CT-RDV-11 (report et annulation utilisent la même règle), CT-MED-07 et de la campagne de régression complète.
+CT-RDV-08 : 409 à 09 h 45 et pour le rendez-vous englobant, message affiché dans l'interface ; CT-RDV-07, 09, 10, 11 et CT-MED-07 réussis. Campagne de régression complète sans nouvelle anomalie. Preuves de la régression (`08_Regression/index_preuves.md`) : PR-163, PR-031 à 033.
 
 ## Historique
 
@@ -53,3 +53,5 @@ Rejeu de CT-RDV-07, CT-RDV-08, CT-RDV-09 (toute la table de décision), CT-RDV-1
 | 30/11/2026 | Détectée | Échec de CT-RDV-08 (API, Chromium, Firefox, WebKit) |
 | 01/12/2026 | Documentée, affectée | Gravité majeure, priorité haute |
 | 01/12/2026 | Corrigée | Version 1.1 |
+| 01/12/2026 | Retestée | Cas d'origine réussi sur la version 1.1 |
+| 01/12/2026 | Validée (fermée) | Régression sans nouvelle anomalie (`08_Regression/rapport_regression.md`) |

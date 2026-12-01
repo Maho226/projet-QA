@@ -11,7 +11,7 @@
 | Détection | 30/11/2026, KABORE Mohamed (tests automatisés d'API) |
 | Gravité | **Critique** — exposition de données de santé, données sensibles (loi n° 2008-12, art. 4) |
 | Priorité | Immédiate |
-| Statut | Corrigée dans la version 1.1, à retester |
+| Statut | **Validée (fermée)** le 01/12/2026, version 1.1 |
 
 ## Description
 
@@ -44,9 +44,9 @@ La route `GET /api/dossiers/{patient_id}` n'impose pas de profil (dépendance `u
 
 `app/services.py`, `_controler_acces_dossier` : l'accès est refusé à **tout profil autre que médecin**, et au médecin qui n'a pas le patient en charge ; chaque refus reste journalisé (« refuse ») dans le journal d'audit. Le contrôle s'applique à toutes les opérations sur le dossier (consultation, création, modification, observation, versions).
 
-## Vérification prévue
+## Vérification (version 1.1)
 
-Rejeu de CT-DOS-05 et CT-AUT-11 (48 combinaisons), puis de CT-DOS-01 à CT-DOS-10 et de la campagne de régression complète.
+CT-DOS-05 : 403 pour accueil, responsable et administrateur, refus journalisés ; CT-AUT-11 : 48 combinaisons sur 48 conformes ; CT-DOS-01 à 10 réussis. Campagne de régression complète sans nouvelle anomalie. Preuves de la régression (`08_Regression/index_preuves.md`) : PR-163, PR-160.
 
 ## Historique
 
@@ -56,3 +56,5 @@ Rejeu de CT-DOS-05 et CT-AUT-11 (48 combinaisons), puis de CT-DOS-01 à CT-DOS-1
 | 01/12/2026 | Documentée | Fiche et preuves |
 | 01/12/2026 | Affectée | Gravité critique, priorité immédiate |
 | 01/12/2026 | Corrigée | Version 1.1 |
+| 01/12/2026 | Retestée | Cas d'origine réussi sur la version 1.1 |
+| 01/12/2026 | Validée (fermée) | Régression sans nouvelle anomalie (`08_Regression/rapport_regression.md`) |

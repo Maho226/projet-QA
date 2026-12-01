@@ -11,7 +11,7 @@
 | Détection | 30/11/2026, KABORE Mohamed (test automatisé Playwright) |
 | Gravité | Mineure |
 | Priorité | Basse |
-| Statut | Corrigée dans la version 1.1, à retester |
+| Statut | **Validée (fermée)** le 01/12/2026, version 1.1 |
 
 ## Description
 
@@ -44,9 +44,9 @@ Les tableaux (`width: 100%`) ne peuvent pas être plus étroits que leur contenu
 - Chaque tableau est placé dans un conteneur `.defilement` (`overflow-x: auto`) : il défile dans son propre cadre, la page garde la largeur de l'écran.
 - Sur petit écran, la fiche patient passe sur une colonne et les valeurs longues (adresse électronique) peuvent être coupées à la ligne.
 
-## Vérification prévue
+## Vérification (version 1.1)
 
-Rejeu de CT-NF-06 sur Chromium, Firefox et WebKit aux quatre tailles, et des tests d'interface (parcours et captures).
+CT-NF-06 : à 390 px, les pages gardent la largeur de l'écran et les tableaux défilent dans leur cadre, sur Chromium, Firefox et WebKit ; parcours d'interface réussis. Campagne de régression complète sans nouvelle anomalie. Preuves de la régression (`08_Regression/index_preuves.md`) : PR-100 à 103, PR-120 à 123, PR-140 à 143.
 
 ## Historique
 
@@ -55,3 +55,5 @@ Rejeu de CT-NF-06 sur Chromium, Firefox et WebKit aux quatre tailles, et des tes
 | 30/11/2026 | Détectée | Échec de CT-NF-06 à 390 px, identique sur les trois moteurs |
 | 01/12/2026 | Documentée, affectée | Gravité mineure, priorité basse |
 | 01/12/2026 | Corrigée | Version 1.1 |
+| 01/12/2026 | Retestée | Cas d'origine réussi sur la version 1.1 |
+| 01/12/2026 | Validée (fermée) | Régression sans nouvelle anomalie (`08_Regression/rapport_regression.md`) |
