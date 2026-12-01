@@ -1,11 +1,13 @@
 """Outils communs aux tests automatisés : jeu de données, dates relatives au jour J, comptes."""
 
 import importlib.util
+import os
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-PREUVES = RACINE / "05_Execution_Preuves"
+# Dossier des preuves : 05_Execution_Preuves (campagne initiale) ou 08_Regression (variable SIGH_PREUVES)
+PREUVES = RACINE / os.environ.get("SIGH_PREUVES", "05_Execution_Preuves")
 
 _spec = importlib.util.spec_from_file_location("generer_donnees", RACINE / "04_Jeux_Donnees" / "generer_donnees.py")
 generer_donnees = importlib.util.module_from_spec(_spec)

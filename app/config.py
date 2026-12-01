@@ -3,7 +3,7 @@
 import os
 from datetime import datetime
 
-VERSION = "1.0"
+VERSION = "1.1"
 
 CHEMIN_BASE = os.environ.get("SIGH_DB", "sigh.db")
 MODE_DEMO = os.environ.get("SIGH_MODE_DEMO", "1") == "1"  # boîte d'envoi simulée pour la réinitialisation

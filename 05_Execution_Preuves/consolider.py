@@ -1,8 +1,9 @@
 """Consolide les résultats d'exécution : statut de chaque cas, indicateurs, index numéroté des preuves.
 
-    python 05_Execution_Preuves/consolider.py
+    python 05_Execution_Preuves/consolider.py                                   # campagne initiale (1.0)
+    python 05_Execution_Preuves/consolider.py --dossier 08_Regression --version 1.1   # régression
 
-Entrées (dans 05_Execution_Preuves) :
+Entrées (dans le dossier traité) :
   resultats/*.csv           résultats des tests automatisés (option --resultats de pytest)
   performance/*.csv         résultats de 06_Tests_Automatises/performance/mesurer.py (CT-NF-01 à 03)
   resultats_manuels.csv     cas exécutés à la main (ID;Résultat;Commentaire)
@@ -12,6 +13,7 @@ Règle : un cas est « Échoué » si l'un de ses tests échoue, « Bloqué » s
 « Réussi » si tous réussissent ; un cas sans aucun résultat reste « Non exécuté ».
 """
 
+import argparse
 import csv
 import importlib.util
 import re
@@ -19,8 +21,9 @@ import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ICI = Path(__file__).resolve().parent
-RACINE = ICI.parent
+RACINE = Path(__file__).resolve().parent.parent
+ICI = RACINE / "05_Execution_Preuves"  # dossier traité ; remplacé par l'option --dossier
+VERSION = "1.0"
 _spec = importlib.util.spec_from_file_location("catalogue", RACINE / "03_Cas_Test" / "generer_catalogue.py")
 catalogue = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(catalogue)
@@ -93,6 +96,12 @@ def preuves() -> list[tuple[str, str, Path]]:
 
 
 def main() -> None:
+    global ICI, VERSION
+    parseur = argparse.ArgumentParser()
+    parseur.add_argument("--dossier", default="05_Execution_Preuves", help="dossier des résultats, depuis la racine")
+    parseur.add_argument("--version", default="1.0", help="version de SIGH-Démo testée")
+    options = parseur.parse_args()
+    ICI, VERSION = RACINE / options.dossier, options.version
     resultats = resultats_automatises()
     resultats_performance(resultats)
     commentaires = resultats_manuels(resultats)
@@ -101,7 +110,7 @@ def main() -> None:
         for cas in catalogue.CAS
     }
     with (ICI / "statuts_cas.csv").open("w", newline="", encoding="utf-8") as f:
-        ecrivain = csv.writer(f, delimiter=";")
+        ecrivain = csv.writer(f, delimiter=";", lineterminator="\n")
         ecrivain.writerow(["ID", "Statut"])
         ecrivain.writerows(statuts.items())
 
@@ -137,7 +146,7 @@ def main() -> None:
         return f"{100 * a / b:.1f} %".replace(".", ",") if b else "—"
 
     md = [
-        "# Bilan d'exécution — SIGH-Démo 1.0",
+        f"# Bilan d'exécution — SIGH-Démo {VERSION}",
         "",
         "> Fichier généré par `consolider.py` à partir des résultats bruts de ce dossier.",
         "",

@@ -10,7 +10,7 @@
   <button type="submit" data-testid="rechercher">Rechercher</button>
 </form>
 <p data-testid="nombre-resultats">{{ patients|length }} patient(s)</p>
-<table data-testid="liste-patients">
+<div class="defilement"><table data-testid="liste-patients">
   <thead><tr><th>N°</th><th>Nom</th><th>Prénom</th><th>Date de naissance</th><th>Sexe</th><th>Téléphone</th><th>Adresse</th><th>Enregistré le</th></tr></thead>
   <tbody>
   {% for p in patients %}
@@ -19,5 +19,5 @@
     <tr><td colspan="8">Aucun patient trouvé.</td></tr>
   {% endfor %}
   </tbody>
-</table>
+</table></div>
 {% endblock %}

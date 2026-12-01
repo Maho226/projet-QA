@@ -89,8 +89,9 @@ def authentifier(db: sqlite3.Connection, identifiant: str, mot_de_passe: str) ->
 
 
 def deconnecter(db: sqlite3.Connection, jeton: str) -> None:
-    """EF-AUT-02 : la déconnexion invalide la session."""
-    return None
+    """EF-AUT-02 : la déconnexion invalide la session ; le jeton n'est plus accepté ensuite."""
+    with transaction(db):
+        db.execute("UPDATE sessions SET valide = 0 WHERE jeton = ?", (jeton,))
 
 
 def journaliser(

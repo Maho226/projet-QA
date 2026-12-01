@@ -276,9 +276,10 @@ def test_annulation(page, se_connecter, adresse, capture):
         pytest.param("statistiques", "Médecine générale3", marks=cas("CT-TDB-05"), id="statistiques"),
     ],
 )
-def test_tableau_de_bord_responsable(page, se_connecter, capture, testid, attendu):
+def test_tableau_de_bord_responsable(page, se_connecter, capture, request, testid, attendu):
     se_connecter("responsable")
-    capture(f"CT-TDB_tableau_de_bord_responsable_{testid}")
+    identifiant = request.node.get_closest_marker("cas").args[0]
+    capture(f"{identifiant}_tableau_de_bord_responsable_{testid}")
     expect(page.get_by_test_id(testid)).to_contain_text(attendu)
 
 

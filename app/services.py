@@ -353,7 +353,7 @@ def _dossier_par_patient(db, patient_id: int) -> dict:
 
 def _controler_acces_dossier(db, u: Utilisateur, patient_id: int, action: str) -> None:
     """RG-DOS-02 : seul un médecin ayant le patient en charge accède au dossier ; tout refus est journalisé."""
-    if u.role == "medecin" and not patient_en_charge(db, u.medecin_id, patient_id):
+    if u.role != "medecin" or not patient_en_charge(db, u.medecin_id, patient_id):
         journaliser(db, u, action, "dossier", patient_id, "refuse")
         raise AccesRefuse()
 
@@ -520,7 +520,7 @@ def enregistrer_sortie(db, hosp_id: int, sortie: datetime) -> dict:
         hosp = _hospitalisation(db, hosp_id)
         if hosp["statut"] != "en_cours":
             raise RegleNonRespectee("Cette hospitalisation est déjà terminée.", champ="statut")
-        if sortie.date() < datetime.fromisoformat(hosp["admission"]).date():
+        if sortie < datetime.fromisoformat(hosp["admission"]):
             raise RegleNonRespectee("La date de sortie ne peut pas être antérieure à l'admission.", champ="sortie")
         if sortie > config.maintenant():
             raise RegleNonRespectee("La date de sortie ne peut pas être dans le futur.", champ="sortie")
@@ -540,7 +540,8 @@ def tableau_de_bord(db, u: Utilisateur, debut: date, fin: date) -> dict:
     p_medecin = (u.medecin_id,) if u.role == "medecin" else ()
 
     rdv_jour = db.execute(
-        "SELECT COUNT(*) FROM rendez_vous WHERE date(debut) = ?" + filtre_medecin, (aujourd_hui, *p_medecin)
+        "SELECT COUNT(*) FROM rendez_vous WHERE date(debut) = ? AND statut != 'annule'" + filtre_medecin,
+        (aujourd_hui, *p_medecin),
     ).fetchone()[0]
     hosp_en_cours = db.execute(
         "SELECT COUNT(*) FROM hospitalisations WHERE statut = 'en_cours'" + filtre_medecin, p_medecin

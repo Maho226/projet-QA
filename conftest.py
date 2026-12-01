@@ -40,6 +40,6 @@ def pytest_sessionfinish(session):
         return
     Path(chemin).parent.mkdir(parents=True, exist_ok=True)
     with open(chemin, "w", newline="", encoding="utf-8") as f:
-        ecrivain = csv.writer(f, delimiter=";")
+        ecrivain = csv.writer(f, delimiter=";", lineterminator="\n")
         ecrivain.writerow(["ID", "Test", "Résultat", "Durée (s)"])
         ecrivain.writerows(session.config._resultats_cas)

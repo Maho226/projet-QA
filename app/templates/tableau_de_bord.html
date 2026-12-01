@@ -18,10 +18,10 @@
     <button type="submit" data-testid="filtrer">Filtrer</button>
   </form>
   {% if erreur %}<p class="alerte erreur" role="alert" data-testid="erreur-periode">{{ erreur }}</p>{% endif %}
-  <table data-testid="statistiques">
+  <div class="defilement"><table data-testid="statistiques">
     <thead><tr><th>Spécialité</th><th>Consultations</th></tr></thead>
     <tbody>{% for specialite, nombre in i.consultations_par_specialite.items() %}<tr><td>{{ specialite }}</td><td>{{ nombre }}</td></tr>{% endfor %}</tbody>
-  </table>
+  </table></div>
 </section>
 {% endif %}
 {% endblock %}

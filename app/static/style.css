@@ -25,6 +25,7 @@ td button.lien { color: var(--rouge); }
 .actions form { margin: 0; }
 .filtre { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
 .filtre label { margin: 0; }
+.defilement { overflow-x: auto; max-width: 100%; }
 table { width: 100%; border-collapse: collapse; background: #fff; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e3e8eb; font-size: .9rem; }
 th { background: var(--bleu-clair); }
@@ -38,10 +39,12 @@ th { background: var(--bleu-clair); }
 .indicateur .valeur { font-size: 2rem; font-weight: 700; color: var(--bleu); }
 .fiche { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; }
 .fiche dt { color: var(--gris); }
-.fiche dd { margin: 0; }
+.fiche dd { margin: 0; overflow-wrap: anywhere; }
 .etiquette { background: var(--gris); color: #fff; border-radius: 12px; padding: 2px 10px; font-size: .8rem; }
 .note { color: var(--gris); font-size: .8rem; }
 @media (max-width: 700px) {
   .grille { grid-template-columns: 1fr; }
   .entete { padding: 12px 16px; }
+  .fiche { grid-template-columns: 1fr; gap: 2px; }
+  .fiche dd { margin-bottom: 8px; }
 }

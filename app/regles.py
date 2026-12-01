@@ -34,7 +34,7 @@ def date_naissance_valide(valeur: date, aujourd_hui: date) -> bool:
 
 def cle_doublon(nom: str, prenom: str, date_naissance: str) -> tuple:
     """RG-PAT-05 : clé de comparaison des doublons (nom, prénom, date de naissance)."""
-    return (nom.strip(), prenom.strip(), date_naissance)
+    return (sans_accents(" ".join(nom.split())), sans_accents(" ".join(prenom.split())), date_naissance)
 
 
 def sans_accents(texte: str) -> str:
@@ -52,7 +52,7 @@ def dans_horaires(debut: datetime, fin: datetime) -> bool:
 
 def chevauche(debut: datetime, fin: datetime, autre_debut: datetime, autre_fin: datetime) -> bool:
     """RG-RDV-05 : deux créneaux sont incompatibles s'ils se chevauchent."""
-    return autre_debut <= debut < autre_fin
+    return debut < autre_fin and autre_debut < fin  # [d1, f1[ ∩ [d2, f2[ non vide ; consécutifs autorisés
 
 
 def creneaux_libres(jour: date, occupes: list[tuple[datetime, datetime]]) -> list[tuple[datetime, datetime]]:
