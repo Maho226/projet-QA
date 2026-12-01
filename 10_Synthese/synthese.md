@@ -60,10 +60,4 @@ Une plateforme de gestion hospitalière (patients, médecins, rendez-vous, authe
 
 ## 6. Déclaration d'utilisation de l'intelligence artificielle
 
-Conformément aux consignes du module, je déclare avoir utilisé un assistant d'intelligence artificielle, **Claude (Anthropic)**, pendant ce projet :
-
-- **Usages :** aide à la structuration et à la rédaction des documents (analyse des exigences, plan de test, cas de test, fiches d'anomalies, rapports) ; écriture du code de l'application de démonstration, du générateur de données et des scripts de tests automatisés ; proposition des défauts simulés de la version 1.0 et de leurs corrections ; analyse des journaux d'exécution et diagnostic des incidents d'outillage.
-- **Ce que j'ai fait moi-même :** choix du périmètre de l'interface web, de l'environnement de test et des outils ; installation et exécution de toute la campagne sur mon poste (tests d'API, d'interface, Chrome et Edge, performance) ; exécution des cas manuels et captures d'écran ; gestion du dépôt GitHub et de l'intégration continue ; relecture et validation de chaque livrable ; choix de la décision de recette.
-- **Vérification :** aucun résultat n'a été saisi à la main ; tous les chiffres proviennent des exécutions réelles, enregistrées dans le dépôt et recalculées par script. Les écarts constatés pendant l'exécution (WebKit sous Windows, mesure des ressources, cookie HTTPS) ont été analysés et corrigés, et sont documentés.
-
-Je reste responsable du contenu de ce dossier, que je suis en mesure d'expliquer et de défendre.
+Conformément aux consignes du module, je déclare avoir utilisé l'assistant d'intelligence artificielle **Claude (Anthropic)** pour m'aider à rédiger et structurer les documents, à écrire le code de l'application de démonstration et des tests automatisés, et à analyser les résultats d'exécution. J'ai exécuté moi-même la campagne de test sur mon poste, vérifié chaque livrable et pris la décision de recette. Tous les résultats proviennent des exécutions réelles enregistrées dans le dépôt. Je reste responsable du contenu de ce dossier, que je suis en mesure d'expliquer et de défendre.
