@@ -1,0 +1,175 @@
+ID;Test;Résultat;Durée (s)
+CT-AUT-01;06_Tests_Automatises/api/test_authentification.py::test_connexion_quatre_profils[admin-administrateur];Réussi;0.07
+CT-AUT-01;06_Tests_Automatises/api/test_authentification.py::test_connexion_quatre_profils[dr.diallo-medecin];Réussi;0.04
+CT-AUT-01;06_Tests_Automatises/api/test_authentification.py::test_connexion_quatre_profils[accueil-accueil];Réussi;0.04
+CT-AUT-01;06_Tests_Automatises/api/test_authentification.py::test_connexion_quatre_profils[responsable-responsable];Réussi;0.04
+CT-AUT-02;06_Tests_Automatises/api/test_authentification.py::test_message_echec_identique;Réussi;0.24
+CT-AUT-03;06_Tests_Automatises/api/test_authentification.py::test_verrouillage;Réussi;0.42
+CT-AUT-04;06_Tests_Automatises/api/test_authentification.py::test_deconnexion_invalide_le_jeton;Réussi;0.06
+CT-AUT-05;06_Tests_Automatises/api/test_authentification.py::test_expiration_session;Réussi;0.06
+CT-AUT-06;06_Tests_Automatises/api/test_authentification.py::test_cookie_et_jeton;Réussi;0.08
+CT-AUT-07;06_Tests_Automatises/api/test_authentification.py::test_changement_mot_de_passe;Réussi;0.48
+CT-AUT-08;06_Tests_Automatises/api/test_authentification.py::test_reinitialisation;Réussi;0.38
+CT-AUT-09;06_Tests_Automatises/api/test_authentification.py::test_mots_de_passe_haches;Réussi;0.00
+CT-AUT-10;06_Tests_Automatises/api/test_authentification.py::test_api_sans_authentification[/api/patients];Réussi;0.01
+CT-AUT-10;06_Tests_Automatises/api/test_authentification.py::test_api_sans_authentification[/api/dossiers/1];Réussi;0.00
+CT-AUT-10;06_Tests_Automatises/api/test_authentification.py::test_api_sans_authentification[/api/tableau-de-bord];Réussi;0.00
+CT-AUT-10;06_Tests_Automatises/api/test_authentification.py::test_pages_sans_authentification[/tableau-de-bord];Réussi;0.02
+CT-AUT-10;06_Tests_Automatises/api/test_authentification.py::test_pages_sans_authentification[/patients];Réussi;0.01
+CT-AUT-10;06_Tests_Automatises/api/test_authentification.py::test_pages_sans_authentification[/rendez-vous];Réussi;0.01
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/patients admin];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/patients dr.diallo];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/patients accueil];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/patients responsable];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/patients admin];Réussi;0.12
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/patients dr.diallo];Réussi;0.04
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/patients accueil];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/patients responsable];Réussi;0.04
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/medecins admin];Réussi;0.04
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/medecins dr.diallo];Réussi;0.04
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/medecins accueil];Réussi;0.04
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/medecins responsable];Réussi;0.04
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/medecins admin];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/medecins dr.diallo];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/medecins accueil];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/medecins responsable];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/rendez-vous admin];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/rendez-vous dr.diallo];Réussi;0.04
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/rendez-vous accueil];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/rendez-vous responsable];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/rendez-vous admin];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/rendez-vous dr.diallo];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/rendez-vous accueil];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/rendez-vous responsable];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/dossiers/1 admin];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/dossiers/1 dr.diallo];Réussi;0.06
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/dossiers/1 accueil];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/dossiers/1 responsable];Réussi;0.05
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/dossiers/3 admin];Réussi;0.06
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/dossiers/3 dr.diallo];Réussi;0.06
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/dossiers/3 accueil];Réussi;0.09
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/dossiers/3 responsable];Réussi;0.09
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/audit admin];Réussi;0.11
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/audit dr.diallo];Réussi;0.09
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/audit accueil];Réussi;0.08
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/audit responsable];Réussi;0.09
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/hospitalisations admin];Réussi;0.09
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/hospitalisations dr.diallo];Réussi;0.09
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/hospitalisations accueil];Réussi;0.07
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/hospitalisations responsable];Réussi;0.08
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/hospitalisations admin];Réussi;0.07
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/hospitalisations dr.diallo];Réussi;0.09
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/hospitalisations accueil];Réussi;0.12
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[POST /api/hospitalisations responsable];Réussi;0.08
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/tableau-de-bord admin];Réussi;0.09
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/tableau-de-bord dr.diallo];Réussi;0.11
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/tableau-de-bord accueil];Réussi;0.11
+CT-AUT-11;06_Tests_Automatises/api/test_authentification.py::test_matrice_des_droits[GET /api/tableau-de-bord responsable];Réussi;0.09
+CT-AUT-12;06_Tests_Automatises/api/test_authentification.py::test_injection_sql;Réussi;0.51
+CT-AUT-13;06_Tests_Automatises/api/test_authentification.py::test_xss_echappe;Réussi;0.25
+CT-DOS-01;06_Tests_Automatises/api/test_dossiers.py::test_creation;Réussi;0.17
+CT-DOS-02;06_Tests_Automatises/api/test_dossiers.py::test_dossier_unique;Réussi;0.08
+CT-DOS-03;06_Tests_Automatises/api/test_dossiers.py::test_consultation_autorisee_et_tracee;Réussi;0.16
+CT-DOS-04;06_Tests_Automatises/api/test_dossiers.py::test_medecin_sans_prise_en_charge;Réussi;0.21
+CT-DOS-05;06_Tests_Automatises/api/test_dossiers.py::test_profils_non_medicaux[accueil];Réussi;0.11
+CT-DOS-05;06_Tests_Automatises/api/test_dossiers.py::test_profils_non_medicaux[responsable];Réussi;0.10
+CT-DOS-05;06_Tests_Automatises/api/test_dossiers.py::test_profils_non_medicaux[admin];Réussi;0.10
+CT-DOS-06;06_Tests_Automatises/api/test_dossiers.py::test_modification_versionnee;Réussi;0.23
+CT-DOS-07;06_Tests_Automatises/api/test_dossiers.py::test_observation;Réussi;0.10
+CT-DOS-08;06_Tests_Automatises/api/test_dossiers.py::test_historique_consultations;Réussi;0.10
+CT-DOS-09;06_Tests_Automatises/api/test_dossiers.py::test_aucune_donnee_medicale_dans_erreurs_et_journaux;Réussi;0.22
+CT-DOS-10;06_Tests_Automatises/api/test_dossiers.py::test_journal_audit_inalterable;Réussi;0.11
+CT-HOS-01;06_Tests_Automatises/api/test_hospitalisations.py::test_admission_nominale;Réussi;0.16
+CT-HOS-02;06_Tests_Automatises/api/test_hospitalisations.py::test_patient_inexistant_ou_archive[999-n'existe pas];Réussi;0.11
+CT-HOS-02;06_Tests_Automatises/api/test_hospitalisations.py::test_patient_inexistant_ou_archive[30-archivé];Réussi;0.10
+CT-HOS-03;06_Tests_Automatises/api/test_hospitalisations.py::test_seconde_hospitalisation_en_cours;Réussi;0.11
+CT-HOS-04;06_Tests_Automatises/api/test_hospitalisations.py::test_medecin_suspendu_ou_service_inexistant[4-10-suspendu];Réussi;0.12
+CT-HOS-04;06_Tests_Automatises/api/test_hospitalisations.py::test_medecin_suspendu_ou_service_inexistant[99-1-service n'existe pas];Réussi;0.10
+CT-HOS-05;06_Tests_Automatises/api/test_hospitalisations.py::test_admission_future;Réussi;0.09
+CT-HOS-06;06_Tests_Automatises/api/test_hospitalisations.py::test_sortie_anterieure_a_admission[veille];Réussi;0.09
+CT-HOS-06;06_Tests_Automatises/api/test_hospitalisations.py::test_sortie_anterieure_a_admission[meme-jour-heure-avant];Réussi;0.08
+CT-HOS-06;06_Tests_Automatises/api/test_hospitalisations.py::test_sortie_anterieure_a_admission[egale-admission];Réussi;0.09
+CT-HOS-07;06_Tests_Automatises/api/test_hospitalisations.py::test_sortie_nominale;Réussi;0.19
+CT-HOS-08;06_Tests_Automatises/api/test_hospitalisations.py::test_sejour_termine;Réussi;0.12
+CT-HOS-09;06_Tests_Automatises/api/test_hospitalisations.py::test_reaffectation_et_consultation;Réussi;0.16
+CT-HOS-10;06_Tests_Automatises/api/test_hospitalisations.py::test_droits;Réussi;0.20
+CT-MED-01;06_Tests_Automatises/api/test_medecins.py::test_creation_nominale;Réussi;0.10
+CT-MED-02;06_Tests_Automatises/api/test_medecins.py::test_unicite[numero_professionnel-ORD-SN-1001];Réussi;0.10
+CT-MED-02;06_Tests_Automatises/api/test_medecins.py::test_unicite[email-a.diallo@sigh-demo.test];Réussi;0.10
+CT-MED-03;06_Tests_Automatises/api/test_medecins.py::test_specialite_inexistante_ou_champ_manquant;Réussi;0.20
+CT-MED-04;06_Tests_Automatises/api/test_medecins.py::test_modification_et_reaffectation;Réussi;0.19
+CT-MED-05;06_Tests_Automatises/api/test_medecins.py::test_liste_par_specialite;Réussi;0.08
+CT-MED-06;06_Tests_Automatises/api/test_medecins.py::test_suspension_et_reactivation;Réussi;0.22
+CT-MED-07;06_Tests_Automatises/api/test_medecins.py::test_disponibilites;Réussi;0.10
+CT-MED-08;06_Tests_Automatises/api/test_medecins.py::test_droits;Réussi;0.19
+CT-NF-08;06_Tests_Automatises/api/test_non_fonctionnel.py::test_transaction_interrompue_sans_incoherence;Réussi;0.12
+CT-NF-11;06_Tests_Automatises/api/test_non_fonctionnel.py::test_erreur_interne_masquee;Réussi;0.12
+CT-NF-13;06_Tests_Automatises/api/test_non_fonctionnel.py::test_donnees_fictives_et_reproductibles;Réussi;0.97
+CT-PAT-01;06_Tests_Automatises/api/test_patients.py::test_creation_nominale;Réussi;0.10
+CT-PAT-02;06_Tests_Automatises/api/test_patients.py::test_champ_obligatoire_ou_hors_domaine[nom-vide];Réussi;0.09
+CT-PAT-02;06_Tests_Automatises/api/test_patients.py::test_champ_obligatoire_ou_hors_domaine[contact-vide];Réussi;0.09
+CT-PAT-02;06_Tests_Automatises/api/test_patients.py::test_champ_obligatoire_ou_hors_domaine[sexe-absent];Réussi;0.10
+CT-PAT-02;06_Tests_Automatises/api/test_patients.py::test_champ_obligatoire_ou_hors_domaine[sexe-hors-domaine];Réussi;0.10
+CT-PAT-03;06_Tests_Automatises/api/test_patients.py::test_format_telephone[771234567-201];Réussi;0.10
+CT-PAT-03;06_Tests_Automatises/api/test_patients.py::test_format_telephone[+221771234567-201];Réussi;0.10
+CT-PAT-03;06_Tests_Automatises/api/test_patients.py::test_format_telephone[33 812 34 56-201];Réussi;0.10
+CT-PAT-03;06_Tests_Automatises/api/test_patients.py::test_format_telephone[12345-422];Réussi;0.09
+CT-PAT-03;06_Tests_Automatises/api/test_patients.py::test_format_telephone[871234567-422];Réussi;0.09
+CT-PAT-03;06_Tests_Automatises/api/test_patients.py::test_format_telephone[7712345678-422];Réussi;0.08
+CT-PAT-03;06_Tests_Automatises/api/test_patients.py::test_format_telephone[abc-422];Réussi;0.08
+CT-PAT-04;06_Tests_Automatises/api/test_patients.py::test_limites_date_naissance[J];Réussi;0.09
+CT-PAT-04;06_Tests_Automatises/api/test_patients.py::test_limites_date_naissance[J+1];Réussi;0.08
+CT-PAT-04;06_Tests_Automatises/api/test_patients.py::test_limites_date_naissance[J-120ans];Réussi;0.09
+CT-PAT-04;06_Tests_Automatises/api/test_patients.py::test_limites_date_naissance[J-120ans-1j];Réussi;0.08
+CT-PAT-05;06_Tests_Automatises/api/test_patients.py::test_email_facultatif_controle[email0-201];Réussi;0.09
+CT-PAT-05;06_Tests_Automatises/api/test_patients.py::test_email_facultatif_controle[fatou@-422];Réussi;0.08
+CT-PAT-05;06_Tests_Automatises/api/test_patients.py::test_email_facultatif_controle[fatou@exemple.test-201];Réussi;0.09
+CT-PAT-06;06_Tests_Automatises/api/test_patients.py::test_doublon_exact;Réussi;0.12
+CT-PAT-07;06_Tests_Automatises/api/test_patients.py::test_doublon_casse_accents[casse];Réussi;0.08
+CT-PAT-07;06_Tests_Automatises/api/test_patients.py::test_doublon_casse_accents[accents];Réussi;0.08
+CT-PAT-08;06_Tests_Automatises/api/test_patients.py::test_modification_sans_alterer_identifiant;Réussi;0.12
+CT-PAT-09;06_Tests_Automatises/api/test_patients.py::test_recherche[diop-attendu0-True];Réussi;0.08
+CT-PAT-09;06_Tests_Automatises/api/test_patients.py::test_recherche[DIOP-attendu1-True];Réussi;0.08
+CT-PAT-09;06_Tests_Automatises/api/test_patients.py::test_recherche[14-attendu2-False];Réussi;0.08
+CT-PAT-09;06_Tests_Automatises/api/test_patients.py::test_recherche[7671-attendu3-True];Réussi;0.07
+CT-PAT-09;06_Tests_Automatises/api/test_patients.py::test_recherche[toure-attendu4-True];Réussi;0.08
+CT-PAT-10;06_Tests_Automatises/api/test_patients.py::test_archivage;Réussi;0.13
+CT-PAT-11;06_Tests_Automatises/api/test_patients.py::test_suppression;Réussi;0.21
+CT-PAT-12;06_Tests_Automatises/api/test_patients.py::test_fiche_et_historique;Réussi;0.09
+CT-PAT-13;06_Tests_Automatises/api/test_patients.py::test_acces_non_autorise;Réussi;0.14
+CT-RDV-01;06_Tests_Automatises/api/test_rendez_vous.py::test_planification_nominale;Réussi;0.11
+CT-RDV-02;06_Tests_Automatises/api/test_rendez_vous.py::test_patient_inexistant_ou_archive[999-n'existe pas];Réussi;0.08
+CT-RDV-02;06_Tests_Automatises/api/test_rendez_vous.py::test_patient_inexistant_ou_archive[29-archivé];Réussi;0.07
+CT-RDV-03;06_Tests_Automatises/api/test_rendez_vous.py::test_medecin_suspendu;Réussi;0.08
+CT-RDV-04;06_Tests_Automatises/api/test_rendez_vous.py::test_date_passee_ou_invalide[veille];Réussi;0.08
+CT-RDV-04;06_Tests_Automatises/api/test_rendez_vous.py::test_date_passee_ou_invalide[date-invalide];Réussi;0.08
+CT-RDV-04;06_Tests_Automatises/api/test_rendez_vous.py::test_date_passee_ou_invalide[aujourdhui-7h];Réussi;0.08
+CT-RDV-05;06_Tests_Automatises/api/test_rendez_vous.py::test_limites_horaires[8-0-201];Réussi;0.09
+CT-RDV-05;06_Tests_Automatises/api/test_rendez_vous.py::test_limites_horaires[7-45-422];Réussi;0.08
+CT-RDV-05;06_Tests_Automatises/api/test_rendez_vous.py::test_limites_horaires[17-30-201];Réussi;0.09
+CT-RDV-05;06_Tests_Automatises/api/test_rendez_vous.py::test_limites_horaires[17-45-422];Réussi;0.08
+CT-RDV-06;06_Tests_Automatises/api/test_rendez_vous.py::test_limites_duree[14-9-422];Réussi;0.08
+CT-RDV-06;06_Tests_Automatises/api/test_rendez_vous.py::test_limites_duree[15-9-201];Réussi;0.10
+CT-RDV-06;06_Tests_Automatises/api/test_rendez_vous.py::test_limites_duree[120-13-201];Réussi;0.09
+CT-RDV-06;06_Tests_Automatises/api/test_rendez_vous.py::test_limites_duree[121-9-422];Réussi;0.09
+CT-RDV-07;06_Tests_Automatises/api/test_rendez_vous.py::test_chevauchement_commence_pendant[meme-debut];Réussi;0.09
+CT-RDV-07;06_Tests_Automatises/api/test_rendez_vous.py::test_chevauchement_commence_pendant[commence-pendant];Réussi;0.08
+CT-RDV-08;06_Tests_Automatises/api/test_rendez_vous.py::test_chevauchement_commence_avant[commence-avant-finit-pendant];Réussi;0.09
+CT-RDV-08;06_Tests_Automatises/api/test_rendez_vous.py::test_chevauchement_commence_avant[englobe];Réussi;0.08
+CT-RDV-09;06_Tests_Automatises/api/test_rendez_vous.py::test_consecutif_ou_autre_medecin[consecutif];Réussi;0.09
+CT-RDV-09;06_Tests_Automatises/api/test_rendez_vous.py::test_consecutif_ou_autre_medecin[autre-medecin];Réussi;0.09
+CT-RDV-10;06_Tests_Automatises/api/test_rendez_vous.py::test_modification_et_report;Réussi;0.12
+CT-RDV-11;06_Tests_Automatises/api/test_rendez_vous.py::test_annulation_libere_le_creneau;Réussi;0.13
+CT-RDV-12;06_Tests_Automatises/api/test_rendez_vous.py::test_consultation_par_patient_et_medecin;Réussi;0.16
+CT-RDV-13;06_Tests_Automatises/api/test_rendez_vous.py::test_droits;Réussi;0.18
+CT-TDB-01;06_Tests_Automatises/api/test_tableau_de_bord.py::test_total_patients;Réussi;0.17
+CT-TDB-02;06_Tests_Automatises/api/test_tableau_de_bord.py::test_medecins_actifs;Réussi;0.22
+CT-TDB-03;06_Tests_Automatises/api/test_tableau_de_bord.py::test_rendez_vous_du_jour_sans_annules;Réussi;0.18
+CT-TDB-04;06_Tests_Automatises/api/test_tableau_de_bord.py::test_hospitalisations_en_cours_apres_sortie;Réussi;0.20
+CT-TDB-05;06_Tests_Automatises/api/test_tableau_de_bord.py::test_consultations_par_specialite;Réussi;0.08
+CT-TDB-06;06_Tests_Automatises/api/test_tableau_de_bord.py::test_filtre_periode;Réussi;0.20
+CT-TDB-07;06_Tests_Automatises/api/test_tableau_de_bord.py::test_indicateurs_par_profil[admin-cles0];Réussi;0.08
+CT-TDB-07;06_Tests_Automatises/api/test_tableau_de_bord.py::test_indicateurs_par_profil[responsable-cles1];Réussi;0.11
+CT-TDB-07;06_Tests_Automatises/api/test_tableau_de_bord.py::test_indicateurs_par_profil[accueil-cles2];Réussi;0.08
+CT-TDB-07;06_Tests_Automatises/api/test_tableau_de_bord.py::test_indicateurs_par_profil[dr.diallo-cles3];Réussi;0.08
+CT-TDB-08;06_Tests_Automatises/api/test_tableau_de_bord.py::test_responsable_donnees_agregees;Réussi;0.18

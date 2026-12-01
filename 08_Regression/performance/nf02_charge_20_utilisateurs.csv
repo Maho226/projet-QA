@@ -1,0 +1,9 @@
+requete;requetes;echecs;taux_erreur_pct;moyenne_ms;p95_ms;debit_req_s;seuil_ms;conforme
+GET /api/patients;229;0;0.0;21.6;45.0;1.28;1000;oui
+GET /api/patients/{id};209;0;0.0;19.6;46.0;1.17;1000;oui
+GET /api/patients?q=;271;0;0.0;22.8;42.0;1.52;1000;oui
+GET /api/rendez-vous;213;0;0.0;25.7;49.0;1.19;1000;oui
+GET /api/tableau-de-bord;344;0;0.0;20.1;41.0;1.93;2000;oui
+POST /api/auth/connexion;20;0;0.0;59.1;86.0;0.11;1000;oui
+POST /api/patients;69;0;0.0;27.6;46.0;0.39;1000;oui
+Aggregated;1355;0;0.0;22.7;49.0;7.6;1000;oui

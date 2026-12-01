@@ -1,2 +1,2 @@
 ID;Résultat;Commentaire
-CT-NF-12;Non exécuté;
+CT-NF-12;Réussi;Run de la version 1.1 entièrement vert : Ruff, tests d'API et tests d'interface sur 3 moteurs

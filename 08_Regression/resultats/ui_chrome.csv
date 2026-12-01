@@ -1,0 +1,2 @@
+ID;Test;Résultat;Durée (s)
+CT-NF-05;06_Tests_Automatises/ui/test_interface.py::test_parcours_principal[chromium];Réussi;1.10
